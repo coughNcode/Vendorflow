@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,array,parskip,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{163747}
+\definecolor{accent}{HTML}{13695F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{fancy}\fancyhf{}\lhead{VendorFlow}\rhead{UCS503P / Software Engineering}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\titleblock}[2]{{\large\color{accent}\bfseries VendorFlow}\par
+{\Huge\bfseries\color{ink} #1}\par\medskip #2\par\bigskip}
+\begin{document}
+
+\titleblock{Final project report}{Local grocery and pharmacy ordering / Academic year 2026--27}
+Mannat Saini (1024240017), Kunal Thakur (1024240018)\\
+and Pranjal Chitravanshi (1024240031)\\
+Thapar Institute of Engineering and Technology, Patiala
+
+\sect{Problem and scope}
+Independent stores maintain separate catalogues and stock records. A customer who wants an apple may find several listings with different prices, distances and quantities. VendorFlow combines discovery and checkout, then ranks shops for the order. The submitted prototype covers customer checkout, vendor inventory and administrator approval.
+
+\sect{From listing to order}
+\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}X@{}}\toprule
+Participant & Workflow and recorded state \\ \midrule
+Vendor & Submits a store profile with coordinates. The service creates a pending vendor with a reliability score of 3.0. The owner can add or edit store listings.\\
+Administrator & Approves or rejects a vendor profile. Approval makes the store eligible for the general catalogue and routing.\\
+Customer & Builds a cart in the browser, enters coordinates and places an order. The service validates each requested line against its selected listing, snapshots its price, totals the lines and saves a placed order.\\
+Routing service & Loads approved vendors and matching stock, ranks candidates, saves the chosen vendor and changes the order status to confirmed.\\ \bottomrule
+\end{tabularx}
+
+\sect{Implementation and data}
+React and Vite serve the browser interface. Axios forwards a bearer token on API requests. Spring Boot handles authentication, catalogue queries, approval and orders. PostgreSQL stores five core entities. A user can own a vendor profile, and a vendor owns products. An order belongs to a customer and references its assigned vendor after routing. Each order item records its order, product, quantity and unit price. The browser keeps the cart in local storage.
+
+\newpage
+\sect{How VendorFlow selects a shop}
+For each approved store, the order service finds products whose names match any ordered product name, ignoring case. Positive quantities across those matches form the store's reported stock total. A store with a positive total enters the ranking. Let $d$ denote the great-circle distance in kilometres, $s$ the positive-stock indicator and $r$ the store reliability on a five-point scale.
+\[
+\mathrm{score}=\frac{0.4}{1+d}+0.3s+0.3\frac{r}{5}.
+\]
+The service computes distance with the Haversine formula, rounds the score to four decimals and sorts in descending order. All eligible stores have $s=1$, so proximity and reliability determine the ranking among them.
+
+\sect{Worked example from the seed data}
+A customer at (28.6200, 77.2100) requests one Apple. Both approved seed stores carry the product. These values are calculated directly from the seed coordinates and the ranking rule.
+
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
+Shop & Distance (km) & Apple stock & Reliability & Score \\ \midrule
+QuickMart & 0.69 & 2 & 3.0 & 0.7173 \\
+FreshStore & 20.02 & 50 & 4.8 & 0.6070 \\ \bottomrule
+\end{tabularx}
+
+QuickMart ranks first at this location. Its proximity outweighs FreshStore's higher reliability. Increasing the requested quantity above two on the QuickMart listing fails the placement stock check. Choosing FreshStore's listing instead changes the price captured at placement. Routing still considers both stores by product name.
+
+\sect{Fulfilment limits}
+A positive match for one product qualifies a store even when the basket contains several products or needs more units. Confirmation records the assignment. The current service leaves stock quantities unchanged. A production fulfilment workflow would need a full-basket check and a reservation that remains consistent when two orders compete for the same stock.
+
+\newpage
+\sect{Evaluation and evidence}
+The backend journal records a clean build and a demo through order confirmation. The mid-semester submission includes screenshots of authentication, browsing and the two management dashboards. The accompanying test-case document specifies inputs and expected results for a repeatable manual run. Its cases have no recorded execution results in this documentation revision.
+
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}\toprule
+Question & Evidence or measurement method \\ \midrule
+Which shop wins? & Recalculate the two seed scores on the previous page and compare with the ranked response. \\
+Does approval control discovery? & Review the pending and approved lists and inspect the unfiltered public catalogue before and after approval. \\
+Can checkout be timed? & Time placement and routing separately on a specified machine and dataset. The prototype report gives targets, with measured results still open. \\
+Does confirmation reserve stock? & Inspect the order and product records before and after assignment. The order service writes the vendor and status. Reservation is an open requirement. \\ \bottomrule
+\end{tabularx}
+
+\sect{Conclusion}
+The implementation connects shop onboarding, a shared catalogue and a two-step checkout in a single prototype. The seeded example shows exactly how a nearby store can win despite having fewer units. Before using that assignment as a delivery promise, the system would need quantity-aware fulfilment, stock reservation and measured end-to-end performance. Payments, prescription review and delivery-partner coordination appear in the proposed design as later work.
+
+\sect{Project records}
+\begin{itemize}
+\item Project proposal, mid-semester report and prototype presentation in the documentation index.
+\item Team journals for Mannat Saini, Kunal Thakur and Pranjal Chitravanshi.
+\item \href{https://github.com/pchitravanshibe24-droid/VendorFlow/tree/3c785c92e4c41f5aa23b0c15de88e2bdc34dfa07/Code/VendorFlow}{Application snapshot}: \texttt{OrderService.java}, \texttt{RoutingUtil.java}, \texttt{data.sql}, \texttt{Cart.jsx} and \texttt{OrderConfirmation.jsx}.
+\end{itemize}
+\end{document}

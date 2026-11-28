@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,array,parskip,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{163747}
+\definecolor{accent}{HTML}{13695F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{fancy}\fancyhf{}\lhead{VendorFlow}\rhead{UCS503P / Software Engineering}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\titleblock}[2]{{\large\color{accent}\bfseries VendorFlow}\par
+{\Huge\bfseries\color{ink} #1}\par\medskip #2\par\bigskip}
+\begin{document}
+
+\titleblock{Prototype report}{Mid-semester documentation companion / Academic year 2026--27}
+Mannat Saini (1024240017), Kunal Thakur (1024240018)\\
+and Pranjal Chitravanshi (1024240031)\\
+Thapar Institute of Engineering and Technology, Patiala
+
+\sect{What the prototype demonstrates}
+A customer can choose products from participating shops, enter delivery coordinates and see which store the system selects. A shop owner manages listings through a vendor account. An administrator reviews applications and decides which stores appear in the shared catalogue. This provides a single ordering workflow for independent local retailers.
+
+\sect{Walking through the demonstration}
+\begin{enumerate}
+\item Use the seeded customer account to open Browse. Choose one QuickMart Apple and open the cart. The selected listing costs 50 rupees.
+\item Keep the default delivery location (28.6200, 77.2100). On checkout, the client places the order and then requests a vendor assignment using the new order ID.
+\item Inspect the confirmation screen. Compare the assigned shop with the other candidate using distance, reliability and the displayed routing score.
+\item In a separate vendor session, review stock and change a listing owned by that store. Use an admin session to review a pending store application.
+\end{enumerate}
+
+\sect{How the pieces fit}
+The React client calls the Spring Boot API through the Vite development proxy. JWTs carry the authenticated session. The Java order service reads product prices and quantities through Spring Data JPA and writes the order and its lines to PostgreSQL. A separate routing request scores approved stores with matching stock.
+
+\sect{Mid-semester record}
+The team's original 17-page mid-semester submission contains the data model, screenshots, planned delivery workflow and evaluation targets. This editable companion describes the demonstration available in the team repository. The original submission and the presentation are linked in the documentation index.
+\end{document}
