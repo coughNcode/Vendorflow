@@ -1,39 +1,26 @@
+# Kunal Thakur | Engineering journal
 
-### Role: Backend & Database Lead — VendorFlow
+**Roll number** 1024240018
 
----
+**Assigned responsibilities** Java and Spring Boot backend, prototype persistence, API integration and routing verification.
 
-## Week 1
-**Worked on:** Learned Java fundamentals and Spring Boot basics (dependency injection, annotations, layered architecture). Set up the initial Spring Boot project and dependencies. Helped draft system architecture and the first database schema.
-**Blockers:** Spring Boot's auto-configuration was confusing at first coming from a manual-setup background.
-**Learnings:** Core Java/OOP, Spring Boot's auto-configuration model.
+## Prototype journal | August–September 2026
 
-## Week 2
-**Worked on:** Finalized database schema. Set up PostgreSQL + pgAdmin. Learned JPA basics and wrote first entity classes (`User`, `Vendor`, `Product`).
-**Blockers:** Got a relationship mapping wrong (`@OneToOne` vs `@OneToMany`), had to fix the generated schema.
-**Learnings:** How JPA maps Java classes to SQL tables; importance of schema design before coding entities.
+Dates map the original six weekly entries to the team's prototype schedule. [Prototype schedule](../../assets/vendorflow_team_gantt.png)
 
-## Week 3
-**Worked on:** Implemented JWT authentication (`JwtUtil`, `JwtFilter`), `/api/auth/register` and `/login`, BCrypt password hashing, and role-based access control (RBAC). Built vendor onboarding endpoint.
-**Blockers:** Spring Security filter chain rejected valid tokens due to incorrect filter ordering.
-**Learnings:** How Spring Security's filter chain works; stateless JWT auth; enforcing RBAC at the framework level.
+| Date | Work recorded | Debugging or design lesson |
+| --- | --- | --- |
+| 3–9 Aug | Learned Java and Spring Boot fundamentals, set up the backend and helped draft the architecture and first schema. | Dependency injection and auto-configuration changed how I initialized services. |
+| 10–16 Aug | Set up PostgreSQL and pgAdmin and mapped User, Vendor and Product with JPA. | Corrected a one-to-one versus one-to-many relationship after inspecting the generated schema. |
+| 17–23 Aug | Built registration, login, JWT filtering, BCrypt password handling and vendor onboarding. | Correcting the Spring Security filter order allowed valid tokens to reach protected endpoints. |
+| 24–30 Aug | Implemented vendor approval, inventory writes and catalogue reads. Used request DTOs and checked that a listing belonged to the vendor editing it. | A vendor role grants access to the operation. The service must also check the specific listing's owner. |
+| 31 Aug–6 Sep | Implemented Order and OrderItem, order placement and ranked vendor responses. | Corrected a degrees-to-radians conversion in the Haversine calculation. [Routing utilities](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/util) |
+| 7–13 Sep | Connected placement, routing and confirmation. Prepared seed data for four users, two vendors and seven products and checked the demo flow. | Traced seeded login failures to a malformed BCrypt hash and corrected a database naming mismatch. |
 
-## Week 4
-**Worked on:** Built admin vendor approval endpoints and inventory management APIs (`POST/PUT /api/products`). Introduced DTOs instead of exposing entities directly. Added public browse endpoints.
-**Blockers:** A vendor could edit another vendor's product via URL manipulation — missing ownership check.
-**Learnings:** Why DTOs matter; resource-level (not just role-level) authorization.
+## Integration and handoff
 
-## Week 5
-**Worked on:** Implemented `Order`/`OrderItem` entities and order placement endpoint. Built the **Smart Vendor Routing** algorithm — `HaversineUtil` for distance, `RoutingUtil` for weighted scoring (distance/stock/reliability), and the `/api/orders/:id/route` endpoint returning ranked candidates.
-**Blockers:** Initial Haversine formula had a degrees/radians unit bug, giving wrong distances.
-**Learnings:** Geospatial distance calculation; designing a weighted scoring algorithm; returning full computation transparency in API responses.
+**14 September 2026.** The team repository recorded the prototype backend and frontend together. A customer checkout used two requests. Placement captured the selected listing's price and quantity. Routing used the returned order ID to rank approved stores and save the assignment. [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e) · [Java order service](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/service/OrderService.java)
 
-## Week 6
-**Worked on:** Wired the full order → routing → confirmation flow end-to-end. Wrote `data.sql` seed data (4 users, 2 vendors, 7 products). Set up the actual `vendorflow` database and config. Debugged and fixed a database naming typo and a malformed BCrypt hash blocking all seeded logins. Verified the full demo flow and a clean build with 0 errors.
-**Blockers:** Login failures traced back to a duplicated `$2a$10$` prefix in a manually pasted hash — found by comparing DB values directly rather than trusting the generic "invalid credentials" error.
-**Learnings:** Systematic full-stack debugging (DB → backend → API → frontend); BCrypt hash format pitfalls; how `ddl-auto=create-drop` + `sql.init.mode=always` affect seed data reloads.
+**28 November 2026.** The evaluation branch preserved the Java application as the prototype baseline. With the default coordinates and two eligible Apple listings, QuickMart scored 0.7173 and FreshStore scored 0.6070. These values provide a repeatable check for the distance calculation, weight normalization and ordering of candidates. [Prototype setup and API](../../Code/VendorFlow/README.md) · [Executed prototype cases](../../docs/evaluation/prototype/VendorFlow_Test_Cases.pdf)
 
----
-
-## Summary
-Started with no prior Java/Spring Boot experience. By Week 6, independently built the authentication system, database schema, vendor/inventory APIs, and the Smart Vendor Routing algorithm from scratch — plus debugged several real setup issues along the way. Matches our proposal's Weeks 1–6 milestone: a fully working core ordering and routing workflow.
+**29 November 2026.** The final Python release retained the proximity and reliability weights and strengthened eligibility. The Java prototype admitted a vendor with any matching stock. The final release requires enough stock for every basket line before ranking. Keeping both example datasets makes the change in behaviour traceable. [Java ranking](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/util/RoutingUtil.java) · [Final Python ranking](../../Code/VendorFlow-Final/market/routing.py)

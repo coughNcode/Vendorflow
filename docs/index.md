@@ -26,9 +26,9 @@ Each folder contains the final diagram as a PDF and its Graphviz source. The rep
 
 | Team member | Roll number | Work log |
 | --- | --- | --- |
-| Mannat Saini | 1024240017 | [Project progress](../journals/1024240017-mannat/journal.md) |
-| Kunal Thakur | 1024240018 | [Backend and database](../journals/1024240018-kunal/journal.md) |
-| Pranjal Chitravanshi | 1024240031 | [Frontend](../journals/1024240031-pranjal/journal.md) |
+| Mannat Saini | 1024240017 | [Python backend, service design and database](../journals/1024240017-mannat/journal.md) |
+| Kunal Thakur | 1024240018 | [Java backend and API integration](../journals/1024240018-kunal/journal.md) |
+| Pranjal Chitravanshi | 1024240031 | [Frontend, Python browser tests and verification](../journals/1024240031-pranjal/journal.md) |
 
 ## Proposal and reports
 
@@ -37,5 +37,3 @@ Each folder contains the final diagram as a PDF and its Graphviz source. The rep
 | Project proposal | [Proposal](../project-proposal/VendorFlow_Proposal.pdf) · [LaTeX source](../project-proposal/VendorFlow_Proposal.tex) · [Proposal presentation](../project-proposal/VendorFlow_Proposal_ppt.pdf) |
 | Prototype | [Original mid-semester report](../project-report-prototype-stage/VendorFlow_Midsemester_Report.pdf) · [Prototype presentation](../project-report-prototype-stage/VendorFlow_Prototype_Presentation.pdf) · [Demonstration companion](../project-report-prototype-stage/VendorFlow_Report_Prototype.pdf) · [Companion LaTeX source](../project-report-prototype-stage/VendorFlow_Report_Prototype.tex) |
 | Final report | [Final project report](../project-report-final/VendorFlow_Final_Report.pdf) · [LaTeX source](../project-report-final/VendorFlow_Final_Report.tex) · [Final presentation](../project-report-final/VendorFlow_Final_Presentation.pdf) |
-
-[Viva guide and slide-by-slide speaking notes (plain text)](../project-report-final/VendorFlow_Viva_Guide.txt)

@@ -1,58 +1,31 @@
-# Frontend Lead - 6-Week Development Journal
+# Pranjal Chitravanshi | Engineering journal
 
-**Role:** Frontend Lead  
-**Responsibilities:** All React screens (Login/Register, Browse, Cart, Order Confirmation, Vendor Dashboard, Admin Dashboard) and Frontend architecture (`frontend/src/pages/`, `frontend/src/components/`, `AuthContext.jsx`).
+**Roll number** 1024240031
 
----
+**Assigned responsibilities** Frontend, Python browser-test coverage, test-case documentation and verification of the customer and vendor journeys.
 
-## Week 1: Project Initialization & UI Architecture
-**Dates:** Week 1  
-**Objective:** Establish the foundational frontend environment and design system.
-* **What I did:** 
-  * Initialized the frontend repository using React and Vite.
-  * Configured Tailwind CSS for utility-first styling to ensure rapid and consistent UI development.
-  * Set up the core directory structure mapping to our architecture (`frontend/src/pages/`, `frontend/src/components/`).
-  * Created the foundational layout wrappers and navigation headers for both Customer and Vendor flows.
+## Prototype journal | August–September 2026
 
-## Week 2: Authentication UI & Global State Management
-**Dates:** Week 2  
-**Objective:** Secure the app by building the authentication flow and managing user state.
-* **What I did:** 
-  * Developed `AuthContext.jsx` using React Context API to manage global user sessions securely.
-  * Built the **Login** and **Register** screens with robust form validation and error handling.
-  * Implemented role-based routing (Customer vs. Vendor) so users are redirected to the correct dashboards upon successful login.
-  * Integrated Framer Motion to add smooth transitions between the authentication steps.
+The dates follow the team's six-week prototype schedule. The entries summarize the frontend development log. [Prototype schedule](../../assets/vendorflow_team_gantt.png) · [React source](../../Code/VendorFlow/frontend/src)
 
-## Week 3: Customer Experience - Browse & Cart Features
-**Dates:** Week 3  
-**Objective:** Build the core shopping experience for customers.
-* **What I did:** 
-  * Developed the **Browse** page, featuring category horizontal scrolling and a grid of "Nearby Shops".
-  * Built the individual Shop Profile pages, rendering product listings dynamically.
-  * Engineered the persistent **Cart** component. I wrote the logic to add items, remove items, update quantities, and calculate subtotal/delivery fees dynamically.
+| Date | Work recorded |
+| --- | --- |
+| 3–9 Aug | Set up React, Vite and Tailwind CSS. Organized pages and reusable components and prepared the navigation layouts for customer and vendor screens. |
+| 10–16 Aug | Built login and registration screens and connected them to shared authentication state. After login, the UI needed the user's role to select the correct dashboard. |
+| 17–23 Aug | Worked on browsing and the persistent cart. Adding a product, changing quantity and removing the last item each required a consistent cart count and total. |
+| 24–30 Aug | Connected checkout to order creation and the confirmation screen. The returned order ID links the customer's submission to the routing result. |
+| 31 Aug–6 Sep | Worked on the vendor dashboard and product-management table, including stock visibility and inventory changes. |
+| 7–13 Sep | Refined the administrative screens, responsive layouts and shared components. Checked the main screen transitions ahead of the prototype demonstration. |
 
-## Week 4: Checkout Flow & Order Confirmation
-**Dates:** Week 4  
-**Objective:** Finalize the customer purchasing journey.
-* **What I did:** 
-  * Designed and built the Checkout screen, capturing delivery addresses and phone numbers.
-  * Wired the checkout form to the global state to trigger order generation.
-  * Created the **Order Confirmation** screen, implementing a visually appealing success animation to give the app a polished, startup-quality feel.
-  * Built the Customer Order History page, allowing users to track their past purchases.
+## Final frontend and verification | 29 November 2026
 
-## Week 5: Vendor Dashboard & Operations
-**Dates:** Week 5  
-**Objective:** Provide local vendors with the tools to manage their digital storefront.
-* **What I did:** 
-  * Built the interactive **Vendor Dashboard**, displaying simulated statistical cards (Total Revenue, Orders Today, etc.) using CSS-based bar charts.
-  * Developed the Product Management table, enabling vendors to view and track stock statuses.
-  * Created the Order Management interface, empowering vendors to update the status of incoming customer orders (e.g., Pending -> Preparing -> Out for Delivery).
+The final release uses Django templates for the customer, vendor, administrator and delivery portals. My assigned Python work focuses on testing those interfaces from a user's point of view. Two recorded Chromium journeys cover transitions that a backend unit test alone cannot observe. [Portal templates](../../Code/VendorFlow-Final/templates) · [Python browser tests](../../Code/VendorFlow-Final/market/browser_checks.py)
 
-## Week 6: Admin Dashboard, Polish & Final Testing
-**Dates:** Week 6  
-**Objective:** Complete the Admin interfaces and ensure UI responsiveness across all devices.
-* **What I did:** 
-  * Developed the **Admin Dashboard** screen for platform-wide oversight.
-  * Conducted extensive UI/UX testing, fixing layout shifts and ensuring mobile responsiveness for all React screens.
-  * Refactored and cleaned up reusable components inside `frontend/src/components/`.
-  * Prepared the frontend architecture for seamless demonstration during the final prototype presentation.
+| Test case | What the test follows | Observed result |
+| --- | --- | --- |
+| VF-F11 | Customer submits a fictional prescription order on a mobile viewport. Staff review the file, the pharmacy confirms, an administrator assigns a rider, and the customer reviews the delivered order. | The four-role browser journey passed through delivery and feedback. |
+| VF-F12 | A vendor registers a grocery store. Staff approve it, the vendor lists 17 units at 129.50, and a customer searches for the product. | The store started pending. The listing persisted and the customer's search showed 129.50. |
+
+The test workbook ties each scenario to its preconditions, inputs, steps, expected result, observed result, priority and named automated check. A negative case passes when the application rejects the action and preserves the expected state. For example, submitting an old quote after the price changes leaves the wallet untouched and prompts a fresh quote. [Editable test register](../../docs/VendorFlow_Test_Cases.xlsx) · [Named test results](../../docs/evaluation/final-test-run.txt)
+
+One outstanding frontend metric is the time it takes an already-open order page to show a change. The page polls every 15 seconds. The measured HTTP quote and checkout times cover different operations and cannot establish the one-second live-update target. [Tracking script](../../Code/VendorFlow-Final/static/workspace.js) · [Benchmark scope](../../docs/VendorFlow_Benchmarks.md)
