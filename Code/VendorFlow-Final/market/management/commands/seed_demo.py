@@ -46,6 +46,7 @@ class Command(BaseCommand):
         account("customer", "customer")
         account("admin", "customer", True)
         account("rider", "delivery")
+        account("rider2", "delivery")
         stores = []
         for name, label, cat, lat, lon, rel in [
             ("vendor", "Green Basket", "grocery", 30.352, 76.371, 4.8),

@@ -15,6 +15,7 @@ from django.db.models import Min, Sum, Count, Q, Prefetch
 from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
+from . import gateway
 from .models import Event, Line, Order, Product, Profile, Review, Stock, Store
 from .services import role, checkout, transition, review, audit, credit, price_basket
 
@@ -144,6 +145,7 @@ def dashboard(request):
             .order_by("category", "name"),
             q=q,
             category=cat,
+            gateway_enabled=gateway.enabled(),
             wallet_topup_enabled=settings.DEMO_WALLET_ENABLED,
             topup_token=signing.dumps(
                 [request.user.pk, str(uuid4())], salt="demo-topup"

@@ -190,3 +190,38 @@ class Workflows(TestCase):
         )
         self.assertEqual(res.status_code, 302)
         self.assertFalse(Store.objects.get(owner__username="newvendor").approved)
+
+    def test_declined_store_reassigns_and_exhaustion_refunds_once(self):
+        order = self.order()
+        transition(self.vendor, order.pk, "decline_store")
+        order.refresh_from_db()
+        self.assertEqual(order.store.name, "Daily Essentials")
+        self.assertEqual(order.total, Decimal("280"))
+        self.assertEqual(order.lines.get().stock.store, order.store)
+        self.assertEqual(Stock.objects.get(product=self.apple, store=self.store).quantity, 35)
+        self.assertEqual(order.lines.get().stock.quantity, 43)
+        with self.assertRaises(ValueError):
+            transition(self.vendor, order.pk, "confirm")
+        transition(order.store.owner, order.pk, "decline_store")
+        order.refresh_from_db()
+        self.assertEqual(order.status, "cancelled")
+        self.assertEqual(order.lines.get().stock.quantity, 45)
+        self.assertEqual(Profile.objects.get(user=self.customer).balance, 1500)
+        self.assertEqual(Ledger.objects.filter(order=order, reason="Cancellation refund").count(), 1)
+
+    def test_expired_courier_offer_and_acceptance(self):
+        from django.utils import timezone
+        from .services import expire_offer
+        order = self.order()
+        transition(self.vendor, order.pk, "confirm")
+        transition(self.admin, order.pk, "assign", self.rider.pk)
+        Order.objects.filter(pk=order.pk).update(offer_expires=timezone.now())
+        expire_offer(order.pk)
+        order.refresh_from_db()
+        self.assertEqual(order.courier.username, "rider2")
+        transition(order.courier, order.pk, "accept_delivery")
+        order.refresh_from_db()
+        self.assertIsNone(order.offer_expires)
+        self.assertTrue(order.courier_accepted)
+        transition(order.courier, order.pk, "dispatch")
+        transition(order.courier, order.pk, "deliver")

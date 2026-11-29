@@ -1,5 +1,6 @@
 from collections import defaultdict
 from decimal import Decimal
+from datetime import timedelta
 from uuid import uuid4
 
 from django.contrib.auth.models import User
@@ -9,6 +10,10 @@ from django.utils import timezone
 
 from .models import Event, Ledger, Line, Order, Product, Profile, Review, Stock, Store
 from .routing import rank
+
+
+def offer_deadline():
+    return timezone.now() + timedelta(minutes=10)
 
 
 def role(user):
@@ -137,6 +142,7 @@ def checkout(
         score=winner["score"],
         distance=winner["distance"],
         candidates=ranked,
+        offer_expires=None if needs_rx else offer_deadline(),
         rx_status="pending" if needs_rx else "not_required",
         rx_file=rx[0] if needs_rx else None,
         rx_type=rx[1] if needs_rx else "",
@@ -168,9 +174,74 @@ def _cancel(order):
     order.status = "cancelled"
 
 
+def _retry_store(order):
+    lines = list(order.lines.select_related("stock").order_by("pk"))
+    basket = {line.stock.product_id: line.quantity for line in lines}
+    ranked, stocks = candidates(basket, order.latitude, order.longitude, locked=True)
+    order.declined_stores = [*order.declined_stores, order.store_id]
+    ranked = [c for c in ranked if c["id"] not in order.declined_stores]
+    store = Store.objects.select_for_update().get(pk=order.store_id)
+    store.reliability = max(0, store.reliability - 0.1)
+    store.save(update_fields=["reliability"])
+    if not ranked:
+        _cancel(order)
+        order.offer_expires = None
+        return "No remaining store can fill the basket. Order cancelled and reservation released."
+    winner = ranked[0]
+    available = {s.product_id: s for s in stocks if s.store_id == winner["id"]}
+    for line in lines:
+        replacement = available[line.stock.product_id]
+        Stock.objects.filter(pk=line.stock_id).update(quantity=F("quantity") + line.quantity)
+        Stock.objects.filter(pk=replacement.pk).update(quantity=F("quantity") - line.quantity)
+        # The replacement store fulfils the customer's original receipt price.
+        line.stock = replacement
+        line.save(update_fields=["stock"])
+    order.store_id = winner["id"]
+    order.score, order.distance = winner["score"], winner["distance"]
+    order.candidates = ranked
+    order.offer_expires = offer_deadline()
+    return f"Reservation moved from {store.name} to {winner['name']} at the original receipt price."
+
+
+def _retry_courier(order):
+    order.declined_couriers = [*order.declined_couriers, order.courier_id]
+    replacement = User.objects.filter(profile__role="delivery", is_active=True, is_staff=False).exclude(
+        pk__in=order.declined_couriers
+    ).order_by("pk").first()
+    order.courier = replacement
+    order.courier_accepted = False
+    order.offer_expires = offer_deadline() if replacement else None
+    if replacement:
+        return f"Delivery offered to {replacement.username}."
+    return "No remaining courier. Administrator assignment required."
+
+
+def _expire_locked(order):
+    if order.status == "placed" and order.rx_status in ("verified", "not_required"):
+        message = _retry_store(order)
+    elif order.status == "confirmed" and order.courier_id and not order.courier_accepted:
+        message = _retry_courier(order)
+    else:
+        order.offer_expires = None
+        order.save(update_fields=["offer_expires"])
+        return
+    order.save()
+    audit(None, "Offer expired. " + message, order)
+
+
+@transaction.atomic
+def expire_offer(order_id):
+    order = Order.objects.select_for_update().defer("rx_file").get(pk=order_id)
+    if order.offer_expires and order.offer_expires <= timezone.now():
+        _expire_locked(order)
+
+
 @transaction.atomic
 def transition(user, order_id, action, courier_id=None):
     order = Order.objects.select_for_update().defer("rx_file").get(pk=order_id)
+    if order.offer_expires and order.offer_expires <= timezone.now():
+        _expire_locked(order)
+        return order
     actor_role = role(user)
     vendor = actor_role == "vendor" and order.store.owner_id == user.pk
     rider = actor_role == "delivery" and order.courier_id == user.pk
@@ -184,6 +255,7 @@ def transition(user, order_id, action, courier_id=None):
     ):
         order.rx_status = "verified" if action == "verify" else "rejected"
         message = f"Prescription {order.rx_status}"
+        order.offer_expires = offer_deadline() if action == "verify" else None
         if action == "reject":
             _cancel(order)
     elif (
@@ -196,17 +268,29 @@ def transition(user, order_id, action, courier_id=None):
             raise ValueError("A suspended store cannot confirm new orders.")
         order.status = "confirmed"
         order.confirmed = timezone.now()
+        order.offer_expires = None
         message = "Store confirmed the order"
-    elif action == "assign" and actor_role == "admin" and order.status == "confirmed":
+    elif action == "decline_store" and vendor and order.status == "placed" and order.rx_status in ("verified", "not_required"):
+        message = "Store declined. " + _retry_store(order)
+    elif action == "assign" and actor_role == "admin" and order.status == "confirmed" and not order.courier_accepted:
         courier = User.objects.filter(
             pk=courier_id, profile__role="delivery", is_staff=False, is_active=True
         ).first()
         if not courier:
             raise ValueError("Choose an active delivery partner.")
+        order.offer_expires = offer_deadline()
         order.courier = courier
         message = f"Assigned delivery to {courier.username}"
+    elif action == "decline_delivery" and rider and order.status == "confirmed" and not order.courier_accepted:
+        message = "Courier declined. " + _retry_courier(order)
+    elif action == "accept_delivery" and rider and order.status == "confirmed" and not order.courier_accepted:
+        order.courier_accepted = True
+        order.offer_expires = None
+        message = "Courier accepted the delivery"
     elif action == "dispatch" and rider and order.status == "confirmed":
         order.status = "out_for_delivery"
+        order.courier_accepted = True
+        order.offer_expires = None
         message = "Delivery partner collected the order"
     elif action == "deliver" and rider and order.status == "out_for_delivery":
         order.status = "delivered"
@@ -217,17 +301,16 @@ def transition(user, order_id, action, courier_id=None):
     elif (
         action == "cancel"
         and order.status == "placed"
-        and (actor_role == "admin" or customer or vendor)
+        and (actor_role == "admin" or customer)
     ):
         _cancel(order)
+        order.offer_expires = None
         message = "Order cancelled and stock restored"
     else:
         raise ValueError(
             "This action is unavailable for your role or the current order status."
         )
-    order.save(
-        update_fields=["rx_status", "status", "courier", "confirmed", "delivered"]
-    )
+    order.save()
     audit(user, message, order)
     return order
 

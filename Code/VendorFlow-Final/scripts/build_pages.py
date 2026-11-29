@@ -19,7 +19,7 @@ class Links(HTMLParser):
 
 
 def build(destination):
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[3]
     destination.mkdir(parents=True, exist_ok=False)
     for name in ("docs", "project-report-final"):
         shutil.copytree(root / name, destination / name)

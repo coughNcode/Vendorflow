@@ -2,7 +2,7 @@
 
 VendorFlow routes a grocery or pharmacy basket to an approved local store that can fill the whole order. Four Django workspaces share the same order record, from the quoted price and prescription decision to the delivery handoff and wallet settlement.
 
-**Present the project.** Open [the offline walkthrough](docs/showcase.html) in a browser and use the arrow keys to follow a completed pharmacy order. Each screenshot comes from a local Chrome run with fictional data. The [evaluation slides](project-report-final/VendorFlow_Final_Presentation.pdf) and [technical report](project-report-final/VendorFlow_Final_Report.pdf) accompany the walkthrough.
+**Present the project.** Open [the offline walkthrough](../../docs/showcase.html) in a browser and use the arrow keys to follow a completed pharmacy order. Each screenshot comes from a local Chrome run with fictional data. The [evaluation slides](../../project-report-final/VendorFlow_Final_Presentation.pdf) and [technical report](../../project-report-final/VendorFlow_Final_Report.pdf) accompany the walkthrough.
 
 ## Start on Windows
 
@@ -27,9 +27,9 @@ python -m venv .venv
 | vendor2 | Daily Essentials grocery vendor |
 | pharmacy | CarePoint Pharmacy |
 | admin | Platform administrator |
-| rider | Delivery partner |
+| rider, rider2 | Delivery partners |
 
-Local password for all six accounts: `VendorFlowDemo2026!`. Hosted accounts use your privately configured environment passwords instead. These are fictional demo identities, not credentials to real businesses. Do not use real prescriptions, addresses or payments.
+Local password for the seeded accounts: `VendorFlowDemo2026!`. Hosted accounts use your privately configured environment passwords instead. These are fictional demo identities, not credentials to real businesses. Do not use real prescriptions, addresses or payments.
 
 ### Demonstration scenario
 
@@ -52,28 +52,16 @@ python manage.py makemigrations --check --dry-run
 python manage.py test market -v 2
 ```
 
-Verified locally on 29 November 2026. All 10 standalone routing tests and all 24 Django tests on PostgreSQL 17 passed. Two Playwright journeys passed in Chrome with SQLite. They covered pharmacy checkout through delivery and review across all four roles, and vendor registration through approved inventory appearing in customer search. The production Django checks, migration-drift check, hashed static asset build and Pages staging also passed. Hosted GitHub Actions, Pages and Render runs remain unverified.
+The Django suite exercises stock reservation under concurrency, wallet settlement, prescription review, vendor rerouting and courier retries. Set CHROMIUM_PATH to a local Chromium executable or install Chromium with Playwright for the browser journeys. See the [evaluation register](../../docs/VendorFlow_Test_Cases.xlsx) for run evidence.
 
-To repeat the browser suite, install requirements-test.txt, run python -m playwright install chromium, then python manage.py test market.browser_checks. CHROMIUM_PATH can point to an installed Chrome executable. The PostgreSQL tests use an isolated test database and need a local database user with permission to create it.
-## Deployment
+## Render demonstration
 
-GitHub Actions verifies the app with PostgreSQL 17 and publishes the documentation with GitHub Pages. The Render Blueprint provisions the Django web service and PostgreSQL. Provide a private SECRET_KEY when connecting the Blueprint. The local demo uses fictional data.
+The repository Blueprint starts the Django site, runs migrations, seeds the demo and processes expired offers. Render generates separate private passwords for the hosted demo accounts. The presenter can retrieve DEMO_PASSWORD and ADMIN_DEMO_PASSWORD from the service's Environment tab. Visitors can register their own customer and check out using cash on delivery.
 
-## Architecture / boundaries
+An eligible store has ten minutes to accept after prescription clearance. Declining or timing out releases its reservation, lowers its reliability by 0.1, and reroutes the whole basket at the original quoted price. Exhausting candidates cancels and refunds the order. A courier can accept, decline or collect an offer. A decline or timeout offers the delivery to the next active partner. Staff can assign a partner when the queue is exhausted. An active browser order page checks for updates every 15 seconds.
 
-Django 5.2, Python, Django templates, CSS, JavaScript, relational ORM, session authentication, CSRF, role and ownership checks, atomic transactions, PostgreSQL deployment, Gunicorn/WhiteNoise, CI and Pages workflow. Routing uses Haversine distance and a reliability score after filtering for complete basket availability. Order transitions and wallet/stock changes are transactional. SQLite local mode is not evidence of production concurrency safety.
+The wallet supports fictional credits. To use an external test gateway, configure STRIPE_TEST_KEY and STRIPE_WEBHOOK_SECRET on Render, and register the HTTPS endpoint /wallet/gateway/webhook/ with Stripe in test mode for checkout.session.completed and checkout.session.async_payment_succeeded. A signed, paid test event credits the matching wallet once. The demo credit form works independently. Real-money processing is outside this evaluation.
 
-This is a course/portfolio MVP, not yet an operational pharmacy or payment platform. Real-time status push, actual GPS, external payment, Redis, email, production load testing, independent security review and real vendor validation are not implemented. Shared demo data must remain fictional; review data retention, regulatory compliance, authentication hardening, rate limiting and backup/restore before real users. No unsupported uptime or performance measurements are asserted.
+## Evaluation records
 
-## Evaluation materials
-
-| Deliverable | Location |
-| --- | --- |
-| Django application | `market/`, `vendorflow/`, `templates/`, `static/` |
-| Final report and presentation | [Final deliverables](project-report-final/) |
-| Eight design diagrams | [Diagram folders](docs/Diagrams/) |
-| Gantt chart | [PDF](docs/VendorFlow_Gantt_Chart.pdf) |
-| Test cases | [PDF](docs/VendorFlow_Test_Cases.pdf) |
-| Offline showcase | [Walkthrough](docs/showcase.html) |
-
-The team will contribute the proposal, prototype deliverables and individual journals separately.
+[Documentation and journals](../../docs/index.md) · [Final report and slides](../../project-report-final/) · [Mid-semester prototype](../VendorFlow/README.md)

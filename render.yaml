@@ -8,7 +8,7 @@ services:
     region: singapore
     autoDeployTrigger: commit
     buildCommand: python -m pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: python manage.py migrate --noinput && python manage.py seed_demo && exec gunicorn vendorflow.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --access-logfile -
+    startCommand: sh start_web.sh
     healthCheckPath: /health/
     envVars:
       - key: SECRET_KEY
@@ -16,7 +16,7 @@ services:
       - key: DEBUG
         value: '0'
       - key: DEMO_WALLET_ENABLED
-        value: '0'
+        value: '1'
       - key: DEMO_PASSWORD
         generateValue: true
       - key: ADMIN_DEMO_PASSWORD
