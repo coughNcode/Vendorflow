@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Sign in{% endblock %}{% block content %}
+<div class="authlayout"><section class="authcard"><p class="kicker">Account access</p><h1>Welcome back.</h1><p class="subtitle">Sign in to your VendorFlow workspace.</p>
+<form method="post" class="stack">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button class="wide">Sign in →</button></form>
+<p class="authfoot">New to VendorFlow? <a href="{% url 'register' %}">Create an account</a></p></section>
+<div class="authart" aria-hidden="true"><img src="{% static 'neighbourhood.webp' %}" alt=""></div></div>{% endblock %}

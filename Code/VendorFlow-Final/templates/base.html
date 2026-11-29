@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d36">
+<title>{% block title %}Local commerce{% endblock %} · VendorFlow</title>
+<link rel="icon" href="{% static 'mark.svg' %}" type="image/svg+xml"><link rel="stylesheet" href="{% static 'style.css' %}"><script defer src="{% static 'workspace.js' %}"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="container navline">
+<a class="brand" href="{% url 'home' %}" aria-label="VendorFlow home"><img src="{% static 'mark.svg' %}" width="36" height="36" alt="">VendorFlow</a>
+<nav aria-label="Main">{% if user.is_authenticated %}
+<a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Workspace</a>
+{% if role == 'customer' %}<a href="{% url 'cart' %}" {% if request.resolver_match.url_name == 'cart' %}aria-current="page"{% endif %}>Basket <span class="count">{{ cart_count|default:0 }}</span></a>{% endif %}
+<span class="account" title="{{ user.username }}"><i aria-hidden="true">{{ user.username|slice:":1"|upper }}</i><span>{{ user.username }}</span></span>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="subtle small">Sign out</button></form>
+{% else %}<a class="nav-explore" href="{% url 'home' %}#workspaces">Workspaces</a><a href="{% url 'login' %}">Sign in</a><a class="button small" href="{% url 'register' %}">Get started ↗</a>{% endif %}</nav></div></header>
+<main id="main" class="container">
+{% for message in messages %}<div class="notice {{ message.tags }}" role="{% if 'error' in message.tags %}alert{% else %}status{% endif %}">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer><div class="container footerrow"><span class="footerbrand">VendorFlow</span><span>Portfolio demonstration · Fictional products and wallet credits</span></div></footer>
+</body></html>

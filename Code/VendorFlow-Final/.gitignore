@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+staticfiles/
+*.aux
+*.log
+*.out
+.DS_Store
+.env.*
+!.env.example
+site/
+*.sqlite3-*
+playwright-report/
+test-results/

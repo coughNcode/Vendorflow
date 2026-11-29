@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Workspace{% endblock %}{% block content %}
+<header class="pagehead"><div>
+<p class="kicker"><span class="signal" aria-hidden="true"></span> {% if role == 'delivery' %}Delivery partner{% else %}{{ role|title }}{% endif %} workspace</p>
+<h1>{% if role == 'customer' %}Your marketplace{% elif role == 'vendor' %}{{ store.name|default:"Store operations" }}{% elif role == 'delivery' %}Delivery hub{% else %}Platform overview{% endif %}</h1>
+<p class="subtitle">{% if role == 'customer' %}Shop your neighborhood’s grocery and pharmacy essentials.{% elif role == 'vendor' %}Manage stock, confirm orders and follow your settlements.{% elif role == 'delivery' %}Open an assignment to see the delivery address and update its status.{% else %}Review store approvals, order handoffs and platform activity.{% endif %}</p></div>
+{% if role == 'customer' %}<a class="button" href="{% url 'cart' %}">Open basket <span class="count inverse">{{ cart_count }}</span> →</a>{% endif %}</header>
+<section class="metrics" aria-label="Workspace metrics">
+<div><span>{% if role == 'delivery' %}Assigned orders{% else %}Total orders{% endif %}</span><strong>{{ total_orders }}</strong></div>
+<div><span>Delivered</span><strong>{{ delivered }}</strong></div>
+<div><span>{% if role == 'customer' %}Wallet balance{% else %}Delivered order value{% endif %}</span><strong>₹{% if role == 'customer' %}{{ balance|floatformat:'2' }}{% else %}{{ sales|floatformat:'2' }}{% endif %}</strong></div>
+<div><span>Median confirmation time</span><strong>{% if ocl != None %}{{ ocl }}<small> s</small>{% else %}<abbr title="No confirmed orders yet">—</abbr>{% endif %}</strong></div></section>
+<nav class="jumpnav" aria-label="Workspace sections">{% if role == 'customer' %}<a href="#catalogue">Catalogue</a>{% elif role == 'vendor' %}<a href="#inventory">Inventory</a>{% elif role == 'admin' %}<a href="#stores">Stores</a>{% endif %}
+<a href="#orders">{% if role == 'delivery' %}Assigned deliveries{% else %}Orders{% endif %}</a>
+{% if role == 'customer' or role == 'vendor' %}<a href="#wallet">Wallet</a>{% elif role == 'admin' %}<a href="#activity">Audit activity</a>{% endif %}</nav>
+{% if role == 'customer' %}{% include "catalogue.html" %}{% elif role == 'vendor' %}{% include "inventory.html" %}{% elif role == 'admin' %}{% include "stores.html" %}{% endif %}
+<section class="panel" id="orders"><div class="sectionhead"><div><p class="kicker">Fulfillment</p><h2>{% if role == 'delivery' %}Assigned deliveries{% else %}Orders{% endif %}</h2></div></div>
+{% if orders %}<div class="scroll" tabindex="0" aria-label="Orders table"><table><thead><tr><th>Order</th><th>Store</th><th>Status</th><th>Prescription</th><th>Total</th><th><span class="sr">Details</span></th></tr></thead><tbody>
+{% for o in orders %}<tr><td><b>#VF-{{ o.pk }}</b><small class="under">{{ o.created|date:"d M Y" }}</small></td><td>{{ o.store.name }}</td><td><span class="pill {{ o.status }}">{{ o.get_status_display }}</span></td><td>{% if o.rx_status == 'not_required' %}—{% else %}{{ o.rx_status|title }}{% endif %}</td><td>₹{{ o.total }}</td><td><a aria-label="View order VF-{{ o.pk }}" href="{% url 'detail' o.pk %}">View →</a></td></tr>{% endfor %}</tbody></table></div>
+{% if orders.has_other_pages %}<nav class="pager" aria-label="Order pages">{% if orders.has_previous %}<a href="{% querystring page=orders.previous_page_number %}#orders">← Previous</a>{% endif %}<span>Page {{ orders.number }} of {{ orders.paginator.num_pages }}</span>{% if orders.has_next %}<a href="{% querystring page=orders.next_page_number %}#orders">Next →</a>{% endif %}</nav>{% endif %}
+{% else %}<div class="empty"><b>{% if role == 'delivery' %}No deliveries assigned yet{% else %}No orders yet{% endif %}</b><p>{% if role == 'customer' %}Your order history appears here after checkout.{% elif role == 'vendor' %}Orders routed to your store appear here.{% elif role == 'delivery' %}An administrator can assign confirmed orders to you.{% else %}Customer orders will appear here after checkout.{% endif %}</p></div>{% endif %}</section>
+{% if role == 'admin' %}<section class="panel" id="activity"><p class="kicker">Administration</p><h2>Audit activity</h2><ul class="activitylist">{% for e in events %}<li><div><b>{{ e.message }}</b><p>{{ e.actor.username|default:"System" }}{% if e.order_id %} · <a href="{% url 'detail' e.order_id %}">#VF-{{ e.order_id }}</a>{% endif %}</p></div><time>{{ e.created|date:"d M, H:i" }}</time></li>{% empty %}<li>No activity recorded.</li>{% endfor %}</ul></section>{% endif %}
+{% if role == 'customer' or role == 'vendor' %}{% include "wallet.html" %}{% endif %}
+{% endblock %}

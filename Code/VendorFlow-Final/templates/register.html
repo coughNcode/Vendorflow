@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Create an account{% endblock %}{% block content %}
+<div class="authlayout register-layout"><section class="authcard"><p class="kicker">Account setup</p><h1>Join VendorFlow.</h1><p class="subtitle">Choose a workspace to get started.</p>
+<form method="post" class="stack">{% csrf_token %}{{ form.non_field_errors }}
+<label>Workspace<select id="role" name="role"><option value="customer">Customer</option>
+<option value="vendor" {% if request.POST.role == 'vendor' or not request.POST and request.GET.role == 'vendor' %}selected{% endif %}>Vendor</option>
+<option value="delivery" {% if request.POST.role == 'delivery' or not request.POST and request.GET.role == 'delivery' %}selected{% endif %}>Delivery partner</option></select></label>
+<fieldset id="vendor-fields"><legend>Store details</legend><p class="hint">An administrator reviews your store before you can list stock.</p>
+<label>Store name<input name="store" value="{{ request.POST.store }}" maxlength="100"></label><label>Category<select name="category"><option value="grocery">Grocery</option><option value="pharmacy" {% if request.POST.category == 'pharmacy' %}selected{% endif %}>Pharmacy</option></select></label>
+<div class="fieldpair"><label>Latitude<input type="number" name="latitude" value="{{ request.POST.latitude|default:'30.35' }}" min="-90" max="90" step="any"></label><label>Longitude<input type="number" name="longitude" value="{{ request.POST.longitude|default:'76.37' }}" min="-180" max="180" step="any"></label></div></fieldset>
+{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<div class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}</div>{% endfor %}
+<button class="wide">Create account ↗</button></form><p class="authfoot">Already registered? <a href="{% url 'login' %}">Sign in</a></p></section>
+<div class="authart" aria-hidden="true"><img src="{% static 'neighbourhood.webp' %}" alt=""></div></div>{% endblock %}

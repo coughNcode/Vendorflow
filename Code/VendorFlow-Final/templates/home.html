@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Neighborhood commerce{% endblock %}{% block content %}
+<section class="hero">
+<div class="herocopy"><p class="kicker"><span class="signal" aria-hidden="true"></span> Neighborhood commerce</p>
+<h1>Local stores.<br>One connected<br><em>neighborhood.</em></h1>
+<p class="lead">Order everyday essentials from nearby stores. VendorFlow finds a shop with your whole basket and connects everyone through delivery.</p>
+<div class="actions"><a class="button" href="{% url 'register' %}">Create an account ↗</a><a class="textlink" href="{% url 'login' %}">Sign in to workspace →</a></div></div>
+<figure class="herofigure"><img src="{% static 'neighbourhood.webp' %}" alt="Illustration of a delivery route between neighborhood stores and homes." fetchpriority="high" width="1200" height="800"><figcaption><i aria-hidden="true"></i> Neighborhood delivery route</figcaption></figure></section>
+<section class="workspaces" id="workspaces" aria-labelledby="workspaces-title"><div class="sectionhead"><div><p class="kicker">Workspaces</p><h2 id="workspaces-title">Four views of the same order.</h2></div></div>
+<div class="workspacegrid">
+<article class="workcard"><span class="roleicon" aria-hidden="true">⌂</span><h3>Customer</h3><p>Shop groceries and pharmacy essentials, check the matched store and track your delivery.</p><a class="textlink" href="{% url 'register' %}?role=customer">Start shopping →</a></article>
+<article class="workcard"><span class="roleicon amber" aria-hidden="true">▤</span><h3>Vendor</h3><p>Manage your store’s listings, confirm orders and follow wallet settlements.</p><a class="textlink" href="{% url 'register' %}?role=vendor">Register a store →</a></article>
+<article class="workcard"><span class="roleicon blue" aria-hidden="true">↗</span><h3>Delivery partner</h3><p>View assigned deliveries, check addresses and record each handoff.</p><a class="textlink" href="{% url 'register' %}?role=delivery">Join as a partner →</a></article>
+<article class="workcard"><span class="roleicon violet" aria-hidden="true">▦</span><h3>Administrator</h3><p>Approve stores, verify demo prescriptions and assign delivery partners.</p><a class="textlink" href="{% url 'login' %}">Admin sign in →</a></article>
+</div></section>{% endblock %}
