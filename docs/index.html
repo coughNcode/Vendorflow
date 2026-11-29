@@ -1,5 +1,115 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VendorFlow | Project documentation</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8f3;color:#182f29;font-family:Inter,"Segoe UI",sans-serif;line-height:1.55}header{background:#10352b;color:white;padding:clamp(42px,7vw,86px) max(6vw,calc((100vw - 1096px)/2)) 48px}header>div,main,footer{max-width:1096px;margin:auto}header b{color:#b4e4ba;font-size:.85rem;letter-spacing:.08em}h1{font:500 clamp(2.6rem,6vw,4.7rem)/1.05 Georgia,serif;margin:.3em 0 .24em}header p{max-width:760px;font-size:1.07rem;color:#e1eee5}main,footer{padding:8px 4px 38px;width:88%}h2{font:500 clamp(1.6rem,4vw,2.2rem)/1.15 Georgia,serif;margin:1.25em 0 .5em}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(244px,100%),1fr));gap:10px}a{display:flex;flex-direction:column;align-items:flex-start;padding:17px 19px;background:white;border:1px solid #d4ded4;border-radius:10px;color:inherit;text-decoration:none}a:hover,a:focus-visible{border-color:#237555;background:#f1f8f0}a:focus-visible{outline:3px solid #237555;outline-offset:2px}.label{font-weight:650}.detail{font-size:.93rem;color:#40564d;flex:1}small{color:#326249;margin-top:13px;font-size:.72rem;letter-spacing:.1em}footer{border-top:1px solid #d4ded4;color:#40564d;font-size:.9rem;padding-top:18px}
-</style></head><body><header><div><b>VENDORFLOW · UCS503P</b><h1>Project documentation</h1><p>VendorFlow routes a local grocery or pharmacy basket to one approved store that can supply every requested unit. Customers, vendors, administrators and delivery partners follow the same order through four Django workspaces.</p></div></header><main><section><h2>Evaluation materials</h2><p><a href="https://vendorflow-p07g.onrender.com">Open the live Render demo</a></p><div class="cards"><a href="showcase.html"><span class="label">Follow a pharmacy order</span><span class="detail">Seven chapters from a customer quote to vendor settlement, captured in Chrome.</span><small>INTERACTIVE WALKTHROUGH</small></a><a href="../project-report-final/VendorFlow_Final_Report.pdf"><span class="label">Final report</span><span class="detail">Implementation, requirements and architecture, with the design annex.</span><small>PDF</small></a><a href="../project-report-final/VendorFlow_Final_Presentation.pdf"><span class="label">Presentation</span><span class="detail">Eight slides for the final evaluation.</span><small>PDF</small></a><a href="VendorFlow_Test_Cases.pdf"><span class="label">Verification register</span><span class="detail">Scenarios, observed execution and outstanding checks.</span><small>PDF</small></a><a href="../project-report-final/VendorFlow_Final_Report.tex"><span class="label">Report source</span><span class="detail">Editable LaTeX source for the final report.</span><small>TEX</small></a></div></section><section><h2>System design</h2><div class="cards"><a href="Diagrams/Class_Diagram_VendorFlow/Class_Diagram_VendorFlow.pdf"><span class="label">Domain classes</span><span class="detail">Account, inventory, order and wallet models.</span><small>PDF</small></a><a href="Diagrams/CollaborationDiagram_VendorFlow/CollaborationDiagram_VendorFlow.pdf"><span class="label">Checkout collaboration</span><span class="detail">Messages between the browser, service, router and database.</span><small>PDF</small></a><a href="Diagrams/DataFlowDiagram_VendorFlow/DataFlowDiagram_VendorFlow.pdf"><span class="label">Data flow</span><span class="detail">Information exchanged by the four roles.</span><small>PDF</small></a><a href="Diagrams/DeploymentDiagram_VendorFlow/DeploymentDiagram_VendorFlow.pdf"><span class="label">Deployment design</span><span class="detail">Target topology for the web service, database and static documentation.</span><small>PDF</small></a><a href="Diagrams/SequenceDiagram_VendorFlow/SequenceDiagram_VendorFlow.pdf"><span class="label">Order sequence</span><span class="detail">Placement, review, confirmation, assignment and delivery.</span><small>PDF</small></a><a href="Diagrams/UseCaseDiagram_VendorFlow/UseCaseDiagram_VendorFlow.pdf"><span class="label">Use cases</span><span class="detail">Actions available in each portal.</span><small>PDF</small></a><a href="Diagrams/VendorFlow_ER_Diagram/VendorFlow_ER_Diagram.pdf"><span class="label">Entity relationships</span><span class="detail">Foreign keys and cardinalities in the commerce schema.</span><small>PDF</small></a><a href="Diagrams/VendorFlow_Swinlane/VendorFlow_Swinlane.pdf"><span class="label">Fulfilment workflow</span><span class="detail">Role handoffs, cancellation and the prescription decision.</span><small>PDF</small></a></div></section><section><h2>Project schedule</h2><a href="VendorFlow_Gantt_Chart.pdf">Final Gantt chart (PDF)</a></section></main><footer>Thapar Institute of Engineering and Technology · Final evaluation, 30 November 2026</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VendorFlow, a Thapar software engineering project for routing local grocery and pharmacy orders.">
+  <title>VendorFlow | Software Engineering Project</title>
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <a href="#content" class="skip">Skip to content</a>
+  <header class="mast">
+    <div class="wrap identity">
+      <img src="media/thapar-mark.png" width="150" height="205" alt="Thapar Institute logo">
+      <div>
+        <p>UCS503: Software Engineering (Project)</p>
+        <p>Thapar Institute of Engineering &amp; Technology, Patiala · 2026–27 Odd Semester</p>
+      </div>
+    </div>
+  </header>
+  <nav class="wrap nav" aria-label="Project navigation">
+    <a class="wordmark" href="#content">VendorFlow</a>
+    <div><a href="#workflow">Workflow</a><a href="#design">System design</a><a href="#evaluation">Evaluation</a></div>
+  </nav>
+  <main id="content">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">VendorFlow</h1>
+        <p class="tagline">Local orders, matched to stores that can fill the whole basket.</p>
+        <p>VendorFlow connects grocery and pharmacy customers with approved local shops. One order record carries the quote, stock reservation, vendor confirmation and delivery handoff.</p>
+        <div class="actions">
+          <a class="button" href="https://vendorflow-p07g.onrender.com/">Open the live app</a>
+          <a class="button secondary" href="showcase.html">View the guided demo</a>
+        </div>
+      </div>
+      <img class="hero-image" src="media/neighborhood.webp" width="1200" height="800" alt="Illustration of neighborhood stores and homes connected by a delivery route">
+    </section>
+    <section class="tint" id="workflow">
+      <div class="wrap section">
+        <div class="intro"><h2>From basket to delivery</h2><p>Follow the same order through the customer, vendor, administrator and delivery workspaces.</p></div>
+        <ol class="steps">
+          <li><h3>Build the basket</h3><p>The customer browses approved stores’ products, enters delivery coordinates and requests a quote.</p></li>
+          <li><h3>Rank eligible stores</h3><p>The router filters for full-basket stock, then ranks the remaining stores by distance and reliability.</p></li>
+          <li><h3>Reserve stock</h3><p>Checkout rechecks the signed quote and reserves the items in one database transaction. Payment uses demo wallet credits or cash on delivery.</p></li>
+          <li><h3>Confirm the order</h3><p>Staff review a fictional prescription when required. The vendor confirms the order. A declined or expired offer can move to another eligible store.</p></li>
+          <li><h3>Assign and deliver</h3><p>An administrator assigns a courier, who accepts the offer, collects the order and marks it delivered.</p></li>
+          <li><h3>Close the order</h3><p>The customer can review the store. Delivery settles wallet credits, and eligible cancellations release stock and refund the wallet.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap section" id="design">
+      <div class="intro"><h2>How the system works</h2><p>Django serves the four role-based workspaces. PostgreSQL records inventory, orders, wallet entries and events. Render hosts the application.</p></div>
+      <div class="design-grid">
+        <article class="explain">
+          <h3>Vendor ranking</h3>
+          <code>0.4 / (1 + distance_km) + 0.3 + 0.3 × reliability / 5</code>
+          <p>Only approved stores with enough units for every basket line qualify. Distance uses the Haversine formula. Ties break by distance, then store ID.</p>
+          <p>For two apples at the seeded delivery location, Green Basket scores <strong>0.9100</strong> and Daily Essentials scores <strong>0.6982</strong>.</p>
+        </article>
+        <article class="explain"><h3>Architecture diagrams</h3>
+          <ul class="links">
+            <li><a href="Diagrams/Class_Diagram_VendorFlow/Class_Diagram_VendorFlow.pdf">Class diagram</a></li>
+            <li><a href="Diagrams/CollaborationDiagram_VendorFlow/CollaborationDiagram_VendorFlow.pdf">Collaboration diagram</a></li>
+            <li><a href="Diagrams/DataFlowDiagram_VendorFlow/DataFlowDiagram_VendorFlow.pdf">Data flow diagram</a></li>
+            <li><a href="Diagrams/DeploymentDiagram_VendorFlow/DeploymentDiagram_VendorFlow.pdf">Deployment diagram</a></li>
+            <li><a href="Diagrams/SequenceDiagram_VendorFlow/SequenceDiagram_VendorFlow.pdf">Sequence diagram</a></li>
+            <li><a href="Diagrams/UseCaseDiagram_VendorFlow/UseCaseDiagram_VendorFlow.pdf">Use case diagram</a></li>
+            <li><a href="Diagrams/VendorFlow_ER_Diagram/VendorFlow_ER_Diagram.pdf">Entity–relationship diagram</a></li>
+            <li><a href="Diagrams/VendorFlow_Swinlane/VendorFlow_Swinlane.pdf">Swimlane diagram</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section class="tint" id="evaluation">
+      <div class="wrap section">
+        <div class="intro"><h2>Evaluation and deliverables</h2><p>Local benchmark with four sessions, two Gunicorn workers and PostgreSQL. The run exercised quote, checkout and receipt retrieval.</p></div>
+        <dl class="results">
+          <div><dt>48 of 48</dt><dd>Orders placed with the expected store</dd></div>
+          <div><dt>72.3 ms</dt><dd>95th-percentile quote response</dd></div>
+          <div><dt>134.2 ms</dt><dd>95th-percentile checkout response</dd></div>
+        </dl>
+        <p>The release passed 10 routing tests, 27 Django tests and two Chromium journeys. The browser checks for order updates every 15 seconds.</p>
+        <div class="resources">
+          <section><h3>Final submission</h3><ul class="links">
+            <li><a href="https://github.com/coughNcode/Vendorflow/blob/mannat-final/project-report-final/VendorFlow_Final_Report.pdf">Final report (PDF)</a></li>
+            <li><a href="https://github.com/coughNcode/Vendorflow/blob/mannat-final/project-report-final/VendorFlow_Final_Report.tex">Final report (LaTeX)</a></li>
+            <li><a href="https://github.com/coughNcode/Vendorflow/blob/mannat-final/project-report-final/VendorFlow_Final_Presentation.pdf">Final presentation (PDF)</a></li>
+            <li><a href="VendorFlow_Gantt_Chart.pdf">Gantt chart (PDF)</a></li>
+          </ul></section>
+          <section><h3>Verification</h3><ul class="links">
+            <li><a href="VendorFlow_Test_Cases.pdf">Test cases (PDF)</a></li>
+            <li><a href="VendorFlow_Test_Cases.xlsx">Test cases (Excel)</a></li>
+            <li><a href="https://github.com/coughNcode/Vendorflow/blob/mannat-final/docs/VendorFlow_Benchmarks.md">Benchmark method and results</a></li>
+            <li><a href="evaluation/final-benchmark.csv">Raw benchmark samples (CSV)</a></li>
+          </ul></section>
+          <section><h3>Earlier milestones</h3><ul class="links">
+            <li><a href="https://github.com/coughNcode/Vendorflow/tree/mannat-final/project-proposal">Proposal documents</a></li>
+            <li><a href="https://github.com/coughNcode/Vendorflow/tree/mannat-final/project-report-prototype-stage">Prototype report and presentation</a></li>
+            <li><a href="https://github.com/coughNcode/Vendorflow/tree/mannat-final/Code/VendorFlow-Final">Final application source</a></li>
+          </ul></section>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" aria-labelledby="team">
+      <h2 id="team">Project team</h2>
+      <ul class="team">
+        <li><a href="https://github.com/coughNcode/Vendorflow/blob/mannat-final/journals/1024240017-mannat/journal.md">Mannat Saini</a><span>Python backend, database and integration</span></li>
+        <li><a href="https://github.com/coughNcode/Vendorflow/blob/mannat-final/journals/1024240018-kunal/journal.md">Kunal Thakur</a><span>Java backend and API integration</span></li>
+        <li><a href="https://github.com/coughNcode/Vendorflow/blob/mannat-final/journals/1024240031-pranjal/journal.md">Pranjal Chitravanshi</a><span>Frontend, browser tests and deployment</span></li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap footer"><span>VendorFlow · UCS503 project</span><a href="https://github.com/coughNcode/Vendorflow/tree/mannat-final">GitHub repository</a></div></footer>
+</body>
+</html>
