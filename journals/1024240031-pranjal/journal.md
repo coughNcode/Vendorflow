@@ -6,24 +6,78 @@
 
 **Assigned responsibilities** Frontend, Python browser-test coverage, test-case documentation and Render deployment.
 
-## Prototype journal | August–September 2026
+## Weekly entries
 
-The dates follow the team's six-week prototype schedule. The entries summarize the frontend development log. [Prototype schedule](../../assets/vendorflow_team_gantt.png) · [React source](../../Code/VendorFlow/frontend/src)
+The first six date ranges follow the [prototype schedule](../../assets/vendorflow_team_gantt.png). Individual notes and team milestones appear under their recorded dates.
 
-| Date | Work recorded |
-| --- | --- |
-| 3–9 Aug | Set up React, Vite and Tailwind CSS. Organized pages and reusable components and prepared the navigation layouts for customer and vendor screens. |
-| 10–16 Aug | Built login and registration screens and connected them to shared authentication state. After login, the UI needed the user's role to select the correct dashboard. |
-| 17–23 Aug | Worked on browsing and the persistent cart. Adding a product, changing quantity and removing the last item each required a consistent cart count and total. |
-| 24–30 Aug | Connected checkout to order creation and the confirmation screen. The returned order ID links the customer's submission to the routing result. |
-| 31 Aug–6 Sep | Worked on the vendor dashboard and product-management table, including stock visibility and inventory changes. |
-| 7–13 Sep | Refined the administrative screens, responsive layouts and shared components. Checked the main screen transitions ahead of the prototype demonstration. |
+### Week 1 | 3–9 August
 
-## Frontend integration and deployment preparation | September–November 2026
+- **3–9 August** — I set up React, Vite and Tailwind CSS. Organized pages and reusable components and prepared the navigation layouts for customer and vendor screens.
 
-- **14 September.** The team submitted the React interface with the Java backend. The confirmation screen connected the customer's order to the assigned store and ranked alternatives. [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e)
-- **15 November.** The team added sequence and class diagrams, including the interactions between the customer interface and the order and routing services. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
-- **28 November.** The evaluation branch preserved the frontend prototype and setup guide. Deployment was part of my final-release responsibilities, alongside verifying the customer and vendor workflows. [Prototype snapshot](https://github.com/coughNcode/Vendorflow/commit/f452335)
+### Week 2 | 10–16 August
+
+- **10–16 August** — I built login and registration screens and connected them to shared authentication state. After login, the UI needed the user's role to select the correct dashboard.
+
+### Week 3 | 17–23 August
+
+- **17–23 August** — I worked on browsing and the persistent cart. Adding a product, changing quantity and removing the last item each required a consistent cart count and total.
+
+### Week 4 | 24–30 August
+
+- **24–30 August** — I connected checkout to order creation and the confirmation screen. The returned order ID links the customer's submission to the routing result.
+
+### Week 5 | 31 August–6 September
+
+- **31 August–6 September** — I worked on the vendor dashboard and product-management table, including stock visibility and inventory changes.
+
+### Week 6 | 7–13 September
+
+- **7–13 September** — I refined the administrative screens, responsive layouts and shared components. Checked the main screen transitions ahead of the prototype demonstration.
+- **13 September** — I opened my individual journal to record the frontend work.
+
+### Week 7 | 14–20 September
+
+- **14 September** — I added my six-week frontend journal. The team submitted the React prototype with its Java backend on the same day. [Journal update](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b4cfefa) · [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e)
+
+### Week 8 | 21–27 September
+
+The available project records have no dated individual entry for this week.
+
+### Week 9 | 28 September–4 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 10 | 5–11 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 11 | 12–18 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 12 | 19–25 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 13 | 26 October–1 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 14 | 2–8 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 15 | 9–15 November
+
+- **15 November** — The team published the class and sequence diagrams, including the handoff between checkout, inventory and fulfilment. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+
+### Week 16 | 16–22 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 17 | 23–28 November
+
+- **28 November** — The evaluation branch preserved the React frontend and prototype setup guide. My final-release responsibilities covered browser verification and Render deployment. [Prototype snapshot](https://github.com/coughNcode/Vendorflow/commit/f452335)
 
 ## Release reference after the journal cutoff | 29 November 2026
 

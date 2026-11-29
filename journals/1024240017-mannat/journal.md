@@ -6,24 +6,79 @@
 
 **Assigned responsibilities** Python backend, database design, integration, and service boundaries for a possible microservices architecture.
 
-## Prototype journal | August–September 2026
+## Weekly entries
 
-The weekly date ranges follow the team's prototype schedule. The September entries also draw on the dated notes in my development branch. [Prototype schedule](../../assets/vendorflow_team_gantt.png) · [September notes](https://github.com/pchitravanshibe24-droid/VendorFlow/blob/868ef8f/Journal/Mannat_Saini-1024240017.md)
+The first six date ranges follow the [prototype schedule](../../assets/vendorflow_team_gantt.png). Individual notes and team milestones appear under their recorded dates.
 
-| Date | Work recorded |
-| --- | --- |
-| 3–9 Aug | Compared project ideas and selected the local commerce problem. The main coordination question was how to take an order when several shops list the same item. |
-| 10–16 Aug | Explored language and database options and considered how the system would scale. The proposal identified routing and fulfilment as engineering problems that could be measured. |
-| 17–23 Aug | Prepared the proposal presentation and discussed the approach for evaluation. |
-| 24–30 Aug | Worked on the entity–relationship model and Gantt chart. Linked project activities to the frontend, backend and integration workstreams. |
-| 31 Aug–6 Sep | Worked on connecting the backend and frontend. Checkout needed to carry the new order ID into the routing request so the confirmation screen could display the assigned shop. |
-| 7–13 Sep | On 7 September I recorded work on ER diagrams and low-latency backend design. On 10 September I recorded completion of the ER diagrams and preparation for evaluation. On 13 September I recorded the frontend–backend merge work. |
+### Week 1 | 3–9 August
 
-## Integration and release preparation | September–November 2026
+- **3–9 August** — I compared project ideas and selected the local commerce problem. The main coordination question was how to take an order when several shops list the same item.
 
-- **14 September.** The prototype submission brought together the React interface and Java backend. The integration connected order placement, vendor routing and confirmation. [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e)
-- **15 November.** The team repository added the class and sequence diagrams. They recorded the planned interactions among checkout, inventory, wallet and delivery operations. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
-- **28 November.** The evaluation branch organized the reports and diagrams and preserved the Java application as the prototype baseline. [Documentation and prototype snapshot](https://github.com/coughNcode/Vendorflow/compare/0af7f38...f452335)
+### Week 2 | 10–16 August
+
+- **10–16 August** — I explored language and database options and considered how the system would scale. The proposal identified routing and fulfilment as engineering problems that could be measured.
+
+### Week 3 | 17–23 August
+
+- **17–23 August** — I prepared the proposal presentation and discussed the approach for evaluation.
+
+### Week 4 | 24–30 August
+
+- **24–30 August** — I worked on the entity–relationship model and Gantt chart. Linked project activities to the frontend, backend and integration workstreams.
+
+### Week 5 | 31 August–6 September
+
+- **31 August–6 September** — I worked on connecting the backend and frontend. Checkout needed to carry the new order ID into the routing request so the confirmation screen could display the assigned shop.
+
+### Week 6 | 7–13 September
+
+- **7 September** — I worked on the ER diagrams and explored ways to reduce backend latency.
+- **10 September** — I finished the ER diagrams and prepared material for the next evaluation.
+- **13 September** — I worked on merging the frontend and backend.
+
+### Week 7 | 14–20 September
+
+- **14 September** — I updated my journal to record the frontend and backend integration. The team also published the ER diagrams and Gantt chart. [Journal update](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/868ef8f) · [Design artifacts](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/db2613b)
+
+### Week 8 | 21–27 September
+
+The available project records have no dated individual entry for this week.
+
+### Week 9 | 28 September–4 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 10 | 5–11 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 11 | 12–18 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 12 | 19–25 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 13 | 26 October–1 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 14 | 2–8 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 15 | 9–15 November
+
+- **15 November** — The team published the class and sequence diagrams, including the handoff between checkout, inventory and fulfilment. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+
+### Week 16 | 16–22 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 17 | 23–28 November
+
+- **28 November** — The evaluation branch organized the reports and diagram folders and archived the Java prototype. My final-release remit covered Python backend integration and the PostgreSQL data model. [Prototype snapshot](https://github.com/coughNcode/Vendorflow/commit/f452335)
 
 ## Release reference after the journal cutoff | 29 November 2026
 

@@ -6,26 +6,78 @@
 
 **Assigned responsibilities** Java and Spring Boot backend, prototype persistence, API integration and routing verification.
 
-## Prototype journal | August–September 2026
+## Weekly entries
 
-Dates map the original six weekly entries to the team's prototype schedule. [Prototype schedule](../../assets/vendorflow_team_gantt.png)
+The first six date ranges follow the [prototype schedule](../../assets/vendorflow_team_gantt.png). Individual notes and team milestones appear under their recorded dates.
 
-| Date | Work recorded | Debugging or design lesson |
-| --- | --- | --- |
-| 3–9 Aug | Learned Java and Spring Boot fundamentals, set up the backend and helped draft the architecture and first schema. | Dependency injection and auto-configuration changed how I initialized services. |
-| 10–16 Aug | Set up PostgreSQL and pgAdmin and mapped User, Vendor and Product with JPA. | Corrected a one-to-one versus one-to-many relationship after inspecting the generated schema. |
-| 17–23 Aug | Built registration, login, JWT filtering, BCrypt password handling and vendor onboarding. | Correcting the Spring Security filter order allowed valid tokens to reach protected endpoints. |
-| 24–30 Aug | Implemented vendor approval, inventory writes and catalogue reads. Used request DTOs and checked that a listing belonged to the vendor editing it. | A vendor role grants access to the operation. The service must also check the specific listing's owner. |
-| 31 Aug–6 Sep | Implemented Order and OrderItem, order placement and ranked vendor responses. | Corrected a degrees-to-radians conversion in the Haversine calculation. [Routing utilities](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/util) |
-| 7–13 Sep | Connected placement, routing and confirmation. Prepared seed data for four users, two vendors and seven products and checked the demo flow. | Traced seeded login failures to a malformed BCrypt hash and corrected a database naming mismatch. |
+### Week 1 | 3–9 August
 
-## Integration and handoff
+- **3–9 August** — I learned Java and Spring Boot fundamentals, set up the backend and helped draft the architecture and first schema. Dependency injection and auto-configuration changed how I initialized services.
 
-**14 September 2026.** The team repository recorded the prototype backend and frontend together. A customer checkout used two requests. Placement captured the selected listing's price and quantity. Routing used the returned order ID to rank approved stores and save the assignment. [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e) · [Java order service](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/service/OrderService.java)
+### Week 2 | 10–16 August
 
-**15 November 2026.** The team added the class and sequence diagrams. They tied the prototype’s entities and routing calls to the planned fulfilment flow. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+- **10–16 August** — I set up PostgreSQL and pgAdmin and mapped User, Vendor and Product with JPA. Corrected a one-to-one versus one-to-many relationship after inspecting the generated schema.
 
-**28 November 2026.** The evaluation branch preserved the Java application as the prototype baseline. With the default coordinates and two eligible Apple listings, QuickMart scored 0.7173 and FreshStore scored 0.6070. These values provide a repeatable check for the distance calculation, weight normalization and ordering of candidates. [Prototype setup and API](../../Code/VendorFlow/README.md) · [Executed prototype cases](../../docs/evaluation/prototype/VendorFlow_Test_Cases.pdf)
+### Week 3 | 17–23 August
+
+- **17–23 August** — I built registration, login, JWT filtering, BCrypt password handling and vendor onboarding. Correcting the Spring Security filter order allowed valid tokens to reach protected endpoints.
+
+### Week 4 | 24–30 August
+
+- **24–30 August** — I implemented vendor approval, inventory writes and catalogue reads. Used request DTOs and checked that a listing belonged to the vendor editing it. A vendor role grants access to the operation. The service must also check the specific listing's owner.
+
+### Week 5 | 31 August–6 September
+
+- **31 August–6 September** — I implemented Order and OrderItem, order placement and ranked vendor responses. Corrected a degrees-to-radians conversion in the Haversine calculation. [Routing utilities](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/util)
+
+### Week 6 | 7–13 September
+
+- **7–13 September** — I connected placement, routing and confirmation. Prepared seed data for four users, two vendors and seven products and checked the demo flow. Traced seeded login failures to a malformed BCrypt hash and corrected a database naming mismatch.
+- **13 September** — I opened my individual journal. The weekly entry covers the backend integration and seed-data checks.
+
+### Week 7 | 14–20 September
+
+- **14 September** — I updated my backend journal on the day the team submitted the integrated prototype. [Journal update](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/88a3abe) · [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e)
+
+### Week 8 | 21–27 September
+
+The available project records have no dated individual entry for this week.
+
+### Week 9 | 28 September–4 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 10 | 5–11 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 11 | 12–18 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 12 | 19–25 October
+
+The available project records have no dated individual entry for this week.
+
+### Week 13 | 26 October–1 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 14 | 2–8 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 15 | 9–15 November
+
+- **15 November** — The team published the class and sequence diagrams, including the handoff between checkout, inventory and fulfilment. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+
+### Week 16 | 16–22 November
+
+The available project records have no dated individual entry for this week.
+
+### Week 17 | 23–28 November
+
+- **28 November** — The evaluation branch preserved the Java source and API setup guide. This recorded the prototype baseline for comparing the two-stage checkout and routing flow with the final version. [Prototype snapshot](https://github.com/coughNcode/Vendorflow/commit/f452335)
 
 ## Release reference after the journal cutoff | 29 November 2026
 
