@@ -1,8 +1,10 @@
 # Pranjal Chitravanshi | Engineering journal
 
+**Journal period** 3 August–28 November 2026
+
 **Roll number** 1024240031
 
-**Assigned responsibilities** Frontend, Python browser-test coverage, test-case documentation and verification of the customer and vendor journeys.
+**Assigned responsibilities** Frontend, Python browser-test coverage, test-case documentation and Render deployment.
 
 ## Prototype journal | August–September 2026
 
@@ -17,7 +19,15 @@ The dates follow the team's six-week prototype schedule. The entries summarize t
 | 31 Aug–6 Sep | Worked on the vendor dashboard and product-management table, including stock visibility and inventory changes. |
 | 7–13 Sep | Refined the administrative screens, responsive layouts and shared components. Checked the main screen transitions ahead of the prototype demonstration. |
 
-## Final frontend and verification | 29 November 2026
+## Frontend integration and deployment preparation | September–November 2026
+
+- **14 September.** The team submitted the React interface with the Java backend. The confirmation screen connected the customer's order to the assigned store and ranked alternatives. [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e)
+- **15 November.** The team added sequence and class diagrams, including the interactions between the customer interface and the order and routing services. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+- **28 November.** The evaluation branch preserved the frontend prototype and setup guide. Deployment was part of my final-release responsibilities, alongside verifying the customer and vendor workflows. [Prototype snapshot](https://github.com/coughNcode/Vendorflow/commit/f452335)
+
+## Release reference after the journal cutoff | 29 November 2026
+
+Pranjal is credited with deployment for the final release. Render hosts the Django application and its PostgreSQL database. The public smoke test covered account registration, checkout and cancellation. [Render configuration](../../render.yaml) · [Live application](https://vendorflow-p07g.onrender.com)
 
 The final release uses Django templates for the customer, vendor, administrator and delivery portals. My assigned Python work focuses on testing those interfaces from a user's point of view. Two recorded Chromium journeys cover transitions that a backend unit test alone cannot observe. [Portal templates](../../Code/VendorFlow-Final/templates) · [Python browser tests](../../Code/VendorFlow-Final/market/browser_checks.py)
 

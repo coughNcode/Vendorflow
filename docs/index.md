@@ -28,7 +28,7 @@ Each folder contains the final diagram as a PDF and its Graphviz source. The rep
 | --- | --- | --- |
 | Mannat Saini | 1024240017 | [Python backend, service design and database](../journals/1024240017-mannat/journal.md) |
 | Kunal Thakur | 1024240018 | [Java backend and API integration](../journals/1024240018-kunal/journal.md) |
-| Pranjal Chitravanshi | 1024240031 | [Frontend, Python browser tests and verification](../journals/1024240031-pranjal/journal.md) |
+| Pranjal Chitravanshi | 1024240031 | [Frontend, Python browser tests and deployment](../journals/1024240031-pranjal/journal.md) |
 
 ## Proposal and reports
 

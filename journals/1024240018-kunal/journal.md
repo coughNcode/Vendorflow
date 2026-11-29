@@ -1,5 +1,7 @@
 # Kunal Thakur | Engineering journal
 
+**Journal period** 3 August–28 November 2026
+
 **Roll number** 1024240018
 
 **Assigned responsibilities** Java and Spring Boot backend, prototype persistence, API integration and routing verification.
@@ -21,6 +23,10 @@ Dates map the original six weekly entries to the team's prototype schedule. [Pro
 
 **14 September 2026.** The team repository recorded the prototype backend and frontend together. A customer checkout used two requests. Placement captured the selected listing's price and quantity. Routing used the returned order ID to rank approved stores and save the assignment. [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e) · [Java order service](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/service/OrderService.java)
 
+**15 November 2026.** The team added the class and sequence diagrams. They tied the prototype’s entities and routing calls to the planned fulfilment flow. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+
 **28 November 2026.** The evaluation branch preserved the Java application as the prototype baseline. With the default coordinates and two eligible Apple listings, QuickMart scored 0.7173 and FreshStore scored 0.6070. These values provide a repeatable check for the distance calculation, weight normalization and ordering of candidates. [Prototype setup and API](../../Code/VendorFlow/README.md) · [Executed prototype cases](../../docs/evaluation/prototype/VendorFlow_Test_Cases.pdf)
 
-**29 November 2026.** The final Python release retained the proximity and reliability weights and strengthened eligibility. The Java prototype admitted a vendor with any matching stock. The final release requires enough stock for every basket line before ranking. Keeping both example datasets makes the change in behaviour traceable. [Java ranking](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/util/RoutingUtil.java) · [Final Python ranking](../../Code/VendorFlow-Final/market/routing.py)
+## Release reference after the journal cutoff | 29 November 2026
+
+ The final Python release retained the proximity and reliability weights and strengthened eligibility. The Java prototype admitted a vendor with any matching stock. The final release requires enough stock for every basket line before ranking. Keeping both example datasets makes the change in behaviour traceable. [Java ranking](../../Code/VendorFlow/backend/src/main/java/com/vendorflow/util/RoutingUtil.java) · [Final Python ranking](../../Code/VendorFlow-Final/market/routing.py)

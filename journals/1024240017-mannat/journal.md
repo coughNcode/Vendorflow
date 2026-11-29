@@ -1,5 +1,7 @@
 # Mannat Saini | Engineering journal
 
+**Journal period** 3 August–28 November 2026
+
 **Roll number** 1024240017
 
 **Assigned responsibilities** Python backend, database design, integration, and service boundaries for a possible microservices architecture.
@@ -17,7 +19,13 @@ The weekly date ranges follow the team's prototype schedule. The September entri
 | 31 Aug–6 Sep | Worked on connecting the backend and frontend. Checkout needed to carry the new order ID into the routing request so the confirmation screen could display the assigned shop. |
 | 7–13 Sep | On 7 September I recorded work on ER diagrams and low-latency backend design. On 10 September I recorded completion of the ER diagrams and preparation for evaluation. On 13 September I recorded the frontend–backend merge work. |
 
-## Final release | 29 November 2026
+## Integration and release preparation | September–November 2026
+
+- **14 September.** The prototype submission brought together the React interface and Java backend. The integration connected order placement, vendor routing and confirmation. [Prototype submission](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/b11172e)
+- **15 November.** The team repository added the class and sequence diagrams. They recorded the planned interactions among checkout, inventory, wallet and delivery operations. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+- **28 November.** The evaluation branch organized the reports and diagrams and preserved the Java application as the prototype baseline. [Documentation and prototype snapshot](https://github.com/coughNcode/Vendorflow/compare/0af7f38...f452335)
+
+## Release reference after the journal cutoff | 29 November 2026
 
 My final-release remit covers the Python order service and PostgreSQL data model. The release records below give the implementation and evidence for this area.
 
