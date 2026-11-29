@@ -1,0 +1,32 @@
+digraph VendorFlow {
+  graph [rankdir=TB, labelloc=t, label="Fulfilment by role", fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fillcolor="#e9f4eb", color="#719680", fontname="Helvetica"];
+  edge [color="#176047", fontname="Helvetica", fontsize=9];
+  subgraph cluster_role0 { label="Customer"; color="#d7e4dd";
+    n0 [label="Submit quoted basket"];
+    n8 [label="Review delivered order"];
+  }
+  subgraph cluster_role1 { label="Platform"; color="#d7e4dd";
+    n1 [label="Reserve stock and place order"];
+    n7 [label="Settle wallet if used"];
+    refused [label="No eligible store: no order"];
+    cancel [label="Cancel, restock, refund wallet if used"];
+  }
+  subgraph cluster_role2 { label="Administrator"; color="#d7e4dd";
+    n2 [label="Verify fictional Rx if required"];
+    n4 [label="Assign courier"];
+  }
+  subgraph cluster_role3 { label="Vendor"; color="#d7e4dd";
+    n3 [label="Confirm placed order"];
+  }
+  subgraph cluster_role4 { label="Delivery partner"; color="#d7e4dd";
+    n5 [label="Record collection"];
+    n6 [label="Mark delivered"];
+  }
+  n0 -> n1 -> n2 -> n3 -> n4 -> n5 -> n6 -> n7 -> n8;
+  n0 -> refused [label="unavailable"];
+  n1 -> n3 [label="no Rx"];
+  n1 -> cancel [label="cancel while placed"];
+  n2 -> cancel [label="rejected"];
+  n6 -> n8 [label="cash on delivery"];
+}

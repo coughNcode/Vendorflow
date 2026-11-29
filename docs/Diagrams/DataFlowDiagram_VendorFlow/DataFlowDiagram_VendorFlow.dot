@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", labelloc=t, label="VendorFlow / Data flow diagram / Django final design", fontsize=19, fontname="Helvetica", nodesep="0.45", ranksep="0.6"];
+node [shape=box, style="rounded,filled", fillcolor="#e1f2e9", color="#197557", fontname="Helvetica", fontsize=11, margin=".16,.12"];
+edge [color="#607c72",fontname="Helvetica",fontsize=9,arrowsize=.7];
+Customer [label="Customer"];
+Vendor [label="Vendor"];
+Admin [label="Admin"];
+Rider [label="Delivery partner"];
+P [label="VendorFlow processing"];
+D [label="Relational database"];
+Customer -> P [label="basket / address"]; P -> Customer [label="order status / receipt"]; Vendor -> P [label="inventory / confirmation"]; Admin -> P [label="approval / Rx / assignment"]; Rider -> P [label="delivery status"]; P -> D [label="users, orders, stock, ledger"]; D -> P [label="records"];
+}

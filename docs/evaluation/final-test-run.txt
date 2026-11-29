@@ -1,0 +1,45 @@
+test_full_basket (test_routing.RoutingTests.test_full_basket) ... ok
+test_invalid_coordinates (test_routing.RoutingTests.test_invalid_coordinates) ... ok
+test_invalid_quantity (test_routing.RoutingTests.test_invalid_quantity) ... ok
+test_nearer_first (test_routing.RoutingTests.test_nearer_first) ... ok
+test_one_degree (test_routing.RoutingTests.test_one_degree) ... ok
+test_score (test_routing.RoutingTests.test_score) ... ok
+test_stock_quantity (test_routing.RoutingTests.test_stock_quantity) ... ok
+test_tie_break (test_routing.RoutingTests.test_tie_break) ... ok
+test_unapproved (test_routing.RoutingTests.test_unapproved) ... ok
+test_zero_distance (test_routing.RoutingTests.test_zero_distance) ... ok
+Ran 10 tests in 0.001s — OK
+
+test_only_settled_test_payment_credits_once (market.test_gateway.GatewayTests.test_only_settled_test_payment_credits_once) ... ok
+test_checkout_replay_leaves_new_basket_untouched (market.test_integrity.PortalIntegrityTests.test_checkout_replay_leaves_new_basket_untouched) ... ok
+test_database_rejects_invalid_price_and_balance (market.test_integrity.PortalIntegrityTests.test_database_rejects_invalid_price_and_balance) ... ok
+test_demo_topup_is_bounded_and_repeat_safe (market.test_integrity.PortalIntegrityTests.test_demo_topup_is_bounded_and_repeat_safe) ... ok
+test_disabled_topup (market.test_integrity.PortalIntegrityTests.test_disabled_topup) ... ok
+test_inventory_edit_after_reservation_requires_fresh_values (market.test_integrity.PortalIntegrityTests.test_inventory_edit_after_reservation_requires_fresh_values) ... ok
+test_quote_is_required_and_repriced_under_lock (market.test_integrity.PortalIntegrityTests.test_quote_is_required_and_repriced_under_lock) ... ok
+test_session_csrf_and_post_only_writes (market.test_integrity.PortalIntegrityTests.test_session_csrf_and_post_only_writes) ... ok
+test_suspension_is_idempotent_and_blocks_confirmation (market.test_integrity.PortalIntegrityTests.test_suspension_is_idempotent_and_blocks_confirmation) ... ok
+test_upload_download_verification_and_privacy (market.test_integrity.PortalIntegrityTests.test_upload_download_verification_and_privacy) ... ok
+test_visibility_status_and_analytics_are_scoped (market.test_integrity.PortalIntegrityTests.test_visibility_status_and_analytics_are_scoped) ... ok
+test_all_role_pages (market.tests.Workflows.test_all_role_pages) ... ok
+test_approval_and_inventory_permissions (market.tests.Workflows.test_approval_and_inventory_permissions) ... ok
+test_cancel_refunds_and_restocks (market.tests.Workflows.test_cancel_refunds_and_restocks) ... ok
+test_customer_cart_and_checkout (market.tests.Workflows.test_customer_cart_and_checkout) ... ok
+test_declined_store_reassigns_and_exhaustion_refunds_once (market.tests.Workflows.test_declined_store_reassigns_and_exhaustion_refunds_once) ... ok
+test_expired_courier_offer_and_acceptance (market.tests.Workflows.test_expired_courier_offer_and_acceptance) ... ok
+test_full_lifecycle_and_settlement (market.tests.Workflows.test_full_lifecycle_and_settlement) ... ok
+test_insufficient_wallet_rolls_back (market.tests.Workflows.test_insufficient_wallet_rolls_back) ... ok
+test_mixed_category_rejected (market.tests.Workflows.test_mixed_category_rejected) ... ok
+test_partial_stock_cannot_qualify (market.tests.Workflows.test_partial_stock_cannot_qualify) ... ok
+test_register_vendor_pending (market.tests.Workflows.test_register_vendor_pending) ... ok
+test_role_access_and_private_order (market.tests.Workflows.test_role_access_and_private_order) ... ok
+test_rx_rejection_refunds (market.tests.Workflows.test_rx_rejection_refunds) ... ok
+test_rx_requires_verification (market.tests.Workflows.test_rx_requires_verification) ... ok
+test_duplicate_wallet_checkout_debits_once (market.test_integrity.ConcurrentCheckoutTests.test_duplicate_wallet_checkout_debits_once) ... ok
+test_two_requests_for_last_unit (market.test_integrity.ConcurrentCheckoutTests.test_two_requests_for_last_unit) ... ok
+Ran 27 tests in 7.263s — OK
+
+test_mobile_pharmacy_wallet_to_delivery_and_review (market.browser_checks.BrowserJourneys.test_mobile_pharmacy_wallet_to_delivery_and_review) ... ok
+test_onboard_approve_stock_and_discover (market.browser_checks.BrowserJourneys.test_onboard_approve_stock_and_discover) ... ok
+Ran 2 tests in 17.958s — OK
+

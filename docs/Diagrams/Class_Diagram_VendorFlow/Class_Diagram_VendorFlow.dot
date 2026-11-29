@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", labelloc=t, label="VendorFlow / Class diagram / Django final design", fontsize=19, fontname="Helvetica", nodesep="0.45", ranksep="0.6"];
+node [shape=box, style="rounded,filled", fillcolor="#e1f2e9", color="#197557", fontname="Helvetica", fontsize=11, margin=".16,.12"];
+edge [color="#607c72",fontname="Helvetica",fontsize=9,arrowsize=.7];
+User [label="User\nusername, password hash, staff"];
+Profile [label="Profile\nrole, balance"];
+Store [label="Store\napproval, location, reliability"];
+Stock [label="Stock\nquantity, price"];
+Product [label="Product\nname, category, Rx"];
+Order [label="Order\nstatus, total, route, timestamps"];
+Line [label="Line\nquantity, price"];
+Event [label="Event\nmessage, timestamp"];
+Review [label="Review\nrating, comment"];
+Ledger [label="Ledger\namount, reason"];
+User -> Profile [label="1 : 1"]; User -> Store [label="1 : 0..1"]; Store -> Stock [label="1 : many"]; Product -> Stock; User -> Order [label="customer / courier"]; Store -> Order; Order -> Line; Stock -> Line; Order -> Event; Order -> Review; User -> Ledger; Order -> Ledger;
+}

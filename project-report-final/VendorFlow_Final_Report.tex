@@ -1,80 +1,141 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=24mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,booktabs,tabularx,array,parskip,xcolor,hyperref,fancyhdr}
-\definecolor{ink}{HTML}{163747}
-\definecolor{accent}{HTML}{13695F}
-\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
-\pagestyle{fancy}\fancyhf{}\lhead{VendorFlow}\rhead{UCS503P / Software Engineering}\cfoot{\thepage}
-\setlength{\headheight}{14pt}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=23mm]{geometry}
+\usepackage{xcolor,pdfpages,hyperref}
+\definecolor{forest}{HTML}{176047}
 \setlength{\parindent}{0pt}
-\setlength{\emergencystretch}{2em}
-\newcommand{\sect}[1]{\section*{\color{ink}#1}}
-\newcommand{\titleblock}[2]{{\large\color{accent}\bfseries VendorFlow}\par
-{\Huge\bfseries\color{ink} #1}\par\medskip #2\par\bigskip}
+\setlength{\parskip}{6pt}
+% Compile from project-report-final or from the repository root.
+\IfFileExists{../docs/VendorFlow_Gantt_Chart.pdf}{\def\docroot{../docs}\def\assetroot{../assets}}{\def\docroot{docs}\def\assetroot{assets}}
 \begin{document}
+\textcolor{forest}{\Large\bfseries VendorFlow}\par
+\textbf{UCS503P | Final project report | 30 November 2026}\par
+\section*{From local stock to a delivered order}
+VendorFlow gives a customer one basket and each participant a record of what must happen next.
 
-\titleblock{Final project report}{Local grocery and pharmacy ordering / Academic year 2026--27}
-Mannat Saini (1024240017), Kunal Thakur (1024240018)\\
-and Pranjal Chitravanshi (1024240031)\\
-Thapar Institute of Engineering and Technology, Patiala
+\subsection*{Project and team}
+Final project report for the 30 November 2026 evaluation. Mannat Saini (1024240017), Kunal Thakur (1024240018) and Pranjal Chitravanshi (1024240031), Thapar Institute of Engineering and Technology.
 
-\sect{Problem and scope}
-Independent stores maintain separate catalogues and stock records. A customer who wants an apple may find several listings with different prices, distances and quantities. VendorFlow combines discovery and checkout, then ranks shops for the order. The submitted prototype covers customer checkout, vendor inventory and administrator approval.
+\subsection*{The retail problem}
+A nearby shop may carry a product yet lack the quantity a customer needs. Accepting an order before checking the whole basket leaves someone to negotiate substitutions. A pharmacy order adds another dependency: review of the fictional prescription before the store confirms.
 
-\sect{From listing to order}
-\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}X@{}}\toprule
-Participant & Workflow and recorded state \\ \midrule
-Vendor & Submits a store profile with coordinates. The service creates a pending vendor with a reliability score of 3.0. The owner can add or edit store listings.\\
-Administrator & Approves or rejects a vendor profile. Approval makes the store eligible for the general catalogue and routing.\\
-Customer & Builds a cart in the browser, enters coordinates and places an order. The service validates each requested line against its selected listing, snapshots its price, totals the lines and saves a placed order.\\
-Routing service & Loads approved vendors and matching stock, ranks candidates, saves the chosen vendor and changes the order status to confirmed.\\ \bottomrule
-\end{tabularx}
+\subsection*{The implemented workflow}
+A customer registers, searches the catalogue, edits a basket and places an order. An approved vendor updates its own listings and confirms eligible orders. Staff review fictional prescriptions, approve stores, assign couriers and inspect activity. The assigned delivery partner dispatches the order and records delivery.
 
-\sect{Implementation and data}
-React and Vite serve the browser interface. Axios forwards a bearer token on API requests. Spring Boot handles authentication, catalogue queries, approval and orders. PostgreSQL stores five core entities. A user can own a vendor profile, and a vendor owns products. An order belongs to a customer and references its assigned vendor after routing. Each order item records its order, product, quantity and unit price. The browser keeps the cart in local storage.
+\subsection*{Origins and evaluation scope}
+The proposal described C++ services, Redis and WebSockets. The midsemester prototype used Spring Boot, React and JWTs. The submitted application uses Django views and templates, database-backed sessions and a relational database. The proposal, journals and team Gantt remain records of those earlier stages.
 
-\newpage
-\sect{How VendorFlow selects a shop}
-For each approved store, the order service finds products whose names match any ordered product name, ignoring case. Positive quantities across those matches form the store's reported stock total. A store with a positive total enters the ranking. Let $d$ denote the great-circle distance in kilometres, $s$ the positive-stock indicator and $r$ the store reliability on a five-point scale.
-\[
-\mathrm{score}=\frac{0.4}{1+d}+0.3s+0.3\frac{r}{5}.
-\]
-The service computes distance with the Haversine formula, rounds the score to four decimals and sorts in descending order. All eligible stores have $s=1$, so proximity and reliability determine the ranking among them.
+\subsection*{What to demonstrate}
+Use a wallet order to show the receipt, ranked stores, stock deduction, vendor confirmation, courier assignment, delivery and settlement. Use a separate pharmacy basket to demonstrate the verification gate. Only fictional addresses, files and credits belong in the demo.
 
-\sect{Worked example from the seed data}
-A customer at (28.6200, 77.2100) requests one Apple. Both approved seed stores carry the product. These values are calculated directly from the seed coordinates and the ranking rule.
+\clearpage
+\section*{How one store wins the basket}
+The router compares only approved stores that can supply every product at the requested quantity.
 
-\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule
-Shop & Distance (km) & Apple stock & Reliability & Score \\ \midrule
-QuickMart & 0.69 & 2 & 3.0 & 0.7173 \\
-FreshStore & 20.02 & 50 & 4.8 & 0.6070 \\ \bottomrule
-\end{tabularx}
+\subsection*{Eligibility before distance}
+A candidate needs approval, an active owner and suitable stock. For each requested product, available units must equal or exceed the basket quantity at the same store. A store with a single missing unit drops out even if it is nearest. If no store qualifies, checkout stops before creating the order.
 
-QuickMart ranks first at this location. Its proximity outweighs FreshStore's higher reliability. Increasing the requested quantity above two on the QuickMart listing fails the placement stock check. Choosing FreshStore's listing instead changes the price captured at placement. Routing still considers both stores by product name.
+\subsection*{Score and tie-breaking}
+Score = 0.4 / (1 + distance in km) + 0.3 + 0.3 × reliability / 5. Distance uses the Haversine formula. Eligible stores receive the same availability term. Scores are stored to four decimals and distances to two. Higher scores rank first, followed by shorter distance and then store ID for ties. Reliability starts from seeded values and uses the mean customer rating after reviews.
 
-\sect{Fulfilment limits}
-A positive match for one product qualifies a store even when the basket contains several products or needs more units. Confirmation records the assignment. The current service leaves stock quantities unchanged. A production fulfilment workflow would need a full-basket check and a reservation that remains consistent when two orders compete for the same stock.
+\subsection*{Worked example from the seed data}
+At 30.3500° N, 76.3700° E, a fresh basket of two units of Fresh apples qualifies at Green Basket and Daily Essentials. The routing function gives Green Basket 0.9100 at 0.24 km with reliability 4.8 and Daily Essentials 0.6982 at 2.12 km with reliability 4.5. Green Basket wins. The winner’s unit price of 140 fixes the line total at 280 demo credits.
 
-\newpage
-\sect{Evaluation and evidence}
-The backend journal records a clean build and a demo through order confirmation. The mid-semester submission includes screenshots of authentication, browsing and the two management dashboards. The accompanying test-case document specifies inputs and expected results for a repeatable manual run. Its cases have no recorded execution results in this documentation revision.
+\subsection*{What the receipt explains}
+The saved order includes the chosen store, ranked candidate snapshot, distance and score. Each order line retains the quantity and purchase price. A later inventory edit or customer rating affects a later checkout.
 
-\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}X@{}}\toprule
-Question & Evidence or measurement method \\ \midrule
-Which shop wins? & Recalculate the two seed scores on the previous page and compare with the ranked response. \\
-Does approval control discovery? & Review the pending and approved lists and inspect the unfiltered public catalogue before and after approval. \\
-Can checkout be timed? & Time placement and routing separately on a specified machine and dataset. The prototype report gives targets, with measured results still open. \\
-Does confirmation reserve stock? & Inspect the order and product records before and after assignment. The order service writes the vendor and status. Reservation is an open requirement. \\ \bottomrule
-\end{tabularx}
+\subsection*{Limits of the score}
+Haversine measures straight-line distance. The score does not estimate a driving route, transit time, clinical suitability or the lowest price. The current order has a single fulfilment store.
 
-\sect{Conclusion}
-The implementation connects shop onboarding, a shared catalogue and a two-step checkout in a single prototype. The seeded example shows exactly how a nearby store can win despite having fewer units. Before using that assignment as a delivery promise, the system would need quantity-aware fulfilment, stock reservation and measured end-to-end performance. Payments, prescription review and delivery-partner coordination appear in the proposed design as later work.
+\clearpage
+\section*{Order state and accounting}
+Each handoff has a permitted actor, an expected state and a record in the order history.
 
-\sect{Project records}
-\begin{itemize}
-\item Project proposal, mid-semester report and prototype presentation in the documentation index.
-\item Team journals for Mannat Saini, Kunal Thakur and Pranjal Chitravanshi.
-\item \href{https://github.com/pchitravanshibe24-droid/VendorFlow/tree/3c785c92e4c41f5aa23b0c15de88e2bdc34dfa07/Code/VendorFlow}{Application snapshot}: \texttt{OrderService.java}, \texttt{RoutingUtil.java}, \texttt{data.sql}, \texttt{Cart.jsx} and \texttt{OrderConfirmation.jsx}.
-\end{itemize}
+\subsection*{Place and reserve}
+A customer reviews a signed, time-limited quote. Checkout checks the store, coordinates, quantities and prices again under lock. A changed quote returns to the basket. A matching quote reserves stock, snapshots the lines and debits a wallet in one transaction. Retrying a completed checkout with the same key returns the original order.
+
+\subsection*{Review and confirm}
+A flagged product requires a fictional attachment. Staff may verify or reject a pending review. Rejection cancels the placed order and restores the stock and any wallet debit. The owning vendor confirms eligible placed orders. Declining or exceeding a ten-minute offer deadline releases stock and tries the next eligible shop at the original receipt price. Exhausting candidates cancels the order and refunds wallet credits. Staff assign an active delivery partner to a confirmed order. A decline or expiry offers it to another active partner. Exhausting available partners returns the assignment to staff.
+
+\subsection*{Dispatch, deliver and review}
+The assigned delivery partner records collection, then delivery. Delivery settles wallet funds to the store owner. The customer may review a delivered order once. A role-scoped status endpoint exposes changes, and event history records the actor behind each handoff.
+
+\subsection*{Access and privacy}
+Session authentication identifies the actor. Role and ownership checks limit customer orders, store operations and assigned deliveries. Modifying forms use POST and CSRF protection. Staff retrieve fictional prescription files through a restricted download endpoint.
+
+\subsection*{Wallet boundaries}
+The seed customer starts with 1,500 fictional credits. A two-unit apple order debits 280. Cancelling that placed order refunds 280 and restores two stock units. When enabled, demo top-ups use a single-use request key and a capped balance. Cash on delivery records an offline payment method. An optional Stripe test-mode integration verifies signed paid callbacks and credits each reference once. The public classroom demo uses fictional credits.
+
+\clearpage
+\section*{Evaluation and release evidence}
+The primary proposal metric is the elapsed time from order placement to vendor confirmation.
+
+\subsection*{How to read the metric}
+For confirmed orders the application calculates the median of confirmed time minus creation time, in seconds. A fresh database can have no observations. The proposed pilot threshold was 60 seconds. A scripted demo, schema migration or unit test does not establish the pilot median, sustained throughput or service uptime.
+
+\subsection*{Local verification}
+Ten standalone routing tests and 27 Django tests passed on PostgreSQL 16.4. They covered concurrent stock reservation, wallet rollback, signed test payments, store rerouting and courier offer expiry.
+
+\subsection*{Browser verification}
+Two Playwright journeys passed in Chrome on the Django live server using PostgreSQL 16.4. They covered prescription checkout through delivery and review, and vendor registration through approved inventory appearing in customer search.
+
+\subsection*{Deployment}
+The final application runs on Render with managed PostgreSQL. The public health endpoint queried the database successfully. A hosted customer registered, added an item, obtained a quote, placed a cash-on-delivery order and cancelled it. \href{https://vendorflow-p07g.onrender.com}{Open the live application}.
+
+\subsection*{Design and historical evidence}
+The annex contains eight design diagrams, the team’s August–September schedule and the current verification register. The deployment diagram describes the target infrastructure. The original prototype diagrams, academic proposal, midsemester reports and team-authored journals retain their historical context.
+
+\clearpage
+\section*{Measured final-release benchmarks}
+A 60-second local run exercised Django, two Gunicorn workers and PostgreSQL 16.4 over loopback. Four client sessions submitted a burst every five seconds. Three warm-up checkouts were excluded. Each measured customer received a signed quote, placed a cash-on-delivery order and read the receipt. Human vendor acceptance was a later step.
+
+\begin{tabular}{p{.34\linewidth}p{.22\linewidth}p{.34\linewidth}}
+Metric & Target & Observation \\ \hline
+Routing latency & At most 2 s & Full quote p95 72.332 ms. \\
+Vendor match & At least 90\% & 48/48 expected seed assignments. \\
+Checkout success & At least 98\% & 48/48 placed with receipts. \\
+HTTP response p95 & At most 300 ms & 77.955 ms over 144 calls. \\
+Concurrent throughput & 20 orders/min & 48 placed orders in one minute. \\
+Live update delivery & At most 1 s & Target unmet. Poll interval is 15 s. \\
+Pilot vendor confirmation & Median at most 60 s & Requires a field pilot. \\
+\end{tabular}
+
+The three fixtures were apples near Green Basket, apples at Daily Essentials, and a bandage available from CarePoint Pharmacy. Each ran 16 times. The 95th percentile uses nearest rank. These measurements describe the offered workload and seeded catalogue. The raw timing and assignment rows are stored in \texttt{docs/evaluation/final-benchmark.csv}.
+
+\clearpage
+\section*{Design and verification annex}
+\begin{enumerate}
+\item Class diagram
+\item Checkout collaboration
+\item Data flow
+\item Deployment design
+\item Order sequence
+\item Use cases
+\item Entity relationships
+\item Fulfilment workflow
+\item Team Gantt chart
+\item Test cases and verification register
+\end{enumerate}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/Class_Diagram_VendorFlow/Class_Diagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/CollaborationDiagram_VendorFlow/CollaborationDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/DataFlowDiagram_VendorFlow/DataFlowDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/DeploymentDiagram_VendorFlow/DeploymentDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/SequenceDiagram_VendorFlow/SequenceDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/UseCaseDiagram_VendorFlow/UseCaseDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/VendorFlow_ER_Diagram/VendorFlow_ER_Diagram.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/Diagrams/VendorFlow_Swinlane/VendorFlow_Swinlane.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/VendorFlow_Gantt_Chart.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\docroot/VendorFlow_Test_Cases.pdf}
+\clearpage
+\section*{Earlier team design diagrams}
+The following eight exhibits preserve the team's prototype and proposed-system diagrams. The preceding annex describes the final Django implementation. Earlier diagrams include a Java/Vite deployment and a Redis delivery queue. The final application uses Gunicorn and database-backed, expiring offers on Render.
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/Class_Diagram_VendorFlow/Class_Diagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/CollaborationDiagram_VendorFlow/CollaborationDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/DataFlowDiagram_VendorFlow/DataFlowDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/DeploymentDiagram_VendorFlow/DeploymentDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/SequenceDiagram_VendorFlow/SequenceDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/UseCaseDiagram_VendorFlow/UseCaseDiagram_VendorFlow.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/VendorFlow_ER_Diagram/VendorFlow_ER_Diagram.pdf}
+\includepdf[pages=-,fitpaper=true,pagecommand={}]{\assetroot/design-history/VendorFlow_Swinlane/VendorFlow_Swinlane.pdf}
 \end{document}

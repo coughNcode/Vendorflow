@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", labelloc=t, label="VendorFlow / Use case diagram / Django final design", fontsize=19, fontname="Helvetica", nodesep="0.45", ranksep="0.6"];
+node [shape=box, style="rounded,filled", fillcolor="#e1f2e9", color="#197557", fontname="Helvetica", fontsize=11, margin=".16,.12"];
+edge [color="#607c72",fontname="Helvetica",fontsize=9,arrowsize=.7];
+Customer [label="Customer"];
+Vendor [label="Vendor"];
+Admin [label="Administrator"];
+Rider [label="Delivery partner"];
+Browse [label="Browse catalogue"];
+Checkout [label="Checkout / wallet"];
+Track [label="Track / cancel"];
+Review [label="Review delivered order"];
+Inventory [label="Manage inventory"];
+Confirm [label="Confirm order"];
+Approve [label="Approve vendors"];
+Verify [label="Review fictional Rx"];
+Assign [label="Assign rider"];
+Audit [label="Analytics / audit"];
+Dispatch [label="Dispatch"];
+Deliver [label="Mark delivered"];
+Customer -> Browse; Customer -> Checkout; Customer -> Track; Customer -> Review; Vendor -> Inventory; Vendor -> Confirm; Admin -> Approve; Admin -> Verify; Admin -> Assign; Admin -> Audit; Rider -> Dispatch; Rider -> Deliver;
+}

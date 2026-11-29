@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", labelloc=t, label="VendorFlow / Entity relationship diagram / Django final design", fontsize=19, fontname="Helvetica", nodesep="0.45", ranksep="0.6"];
+node [shape=box, style="rounded,filled", fillcolor="#e1f2e9", color="#197557", fontname="Helvetica", fontsize=11, margin=".16,.12"];
+edge [color="#607c72",fontname="Helvetica",fontsize=9,arrowsize=.7];
+U [label="User (PK id)"];
+P [label="Profile (FK user unique)"];
+S [label="Store (FK owner unique)"];
+C [label="Product (PK id)"];
+I [label="Stock (FK store, product; unique pair)"];
+O [label="Order (FK customer, store, courier)"];
+L [label="Line (FK order, stock)"];
+E [label="Event (FK order, actor)"];
+R [label="Review (FK order unique)"];
+W [label="Ledger (FK user, order)"];
+U -> P [label="1:1"]; U -> S [label="1:0..1"]; S -> I [label="1:N"]; C -> I [label="1:N"]; U -> O [label="1:N customer / rider"]; S -> O [label="1:N"]; O -> L [label="1:N"]; I -> L [label="1:N"]; O -> E [label="1:N"]; O -> R [label="1:0..1"]; U -> W [label="1:N"]; O -> W [label="1:N"];
+}

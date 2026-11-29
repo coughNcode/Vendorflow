@@ -1,0 +1,111 @@
+digraph VendorFlow {
+  graph [rankdir=TB, labelloc=t, label="Checkout sequence", fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fillcolor="#e9f4eb", color="#719680", fontname="Helvetica"];
+  edge [color="#176047", fontname="Helvetica", fontsize=9];
+  a0 [label="Customer browser", group="actor0"];
+  a1 [label="Django view", group="actor1"];
+  a2 [label="Checkout service", group="actor2"];
+  a3 [label="Relational database", group="actor3"];
+  {rank=same; a0; a1; a2; a3;}
+  a0 -> a1 -> a2 -> a3 [style=invis];
+  n0_0 [label="", shape=point, width=.03, group="actor0"];
+  n0_1 [label="", shape=point, width=.03, group="actor1"];
+  n0_2 [label="", shape=point, width=.03, group="actor2"];
+  n0_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n0_0; n0_1; n0_2; n0_3;}
+  a0 -> n0_0 [style=dashed, arrowhead=none, weight=15];
+  a1 -> n0_1 [style=dashed, arrowhead=none, weight=15];
+  a2 -> n0_2 [style=dashed, arrowhead=none, weight=15];
+  a3 -> n0_3 [style=dashed, arrowhead=none, weight=15];
+  n0_0 -> n0_1 [label="1. Review basket at coordinates", constraint=false];
+  n1_0 [label="", shape=point, width=.03, group="actor0"];
+  n1_1 [label="", shape=point, width=.03, group="actor1"];
+  n1_2 [label="", shape=point, width=.03, group="actor2"];
+  n1_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n1_0; n1_1; n1_2; n1_3;}
+  n0_0 -> n1_0 [style=dashed, arrowhead=none, weight=15];
+  n0_1 -> n1_1 [style=dashed, arrowhead=none, weight=15];
+  n0_2 -> n1_2 [style=dashed, arrowhead=none, weight=15];
+  n0_3 -> n1_3 [style=dashed, arrowhead=none, weight=15];
+  n1_1 -> n1_2 [label="2. Request current price and store", constraint=false];
+  n2_0 [label="", shape=point, width=.03, group="actor0"];
+  n2_1 [label="", shape=point, width=.03, group="actor1"];
+  n2_2 [label="", shape=point, width=.03, group="actor2"];
+  n2_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n2_0; n2_1; n2_2; n2_3;}
+  n1_0 -> n2_0 [style=dashed, arrowhead=none, weight=15];
+  n1_1 -> n2_1 [style=dashed, arrowhead=none, weight=15];
+  n1_2 -> n2_2 [style=dashed, arrowhead=none, weight=15];
+  n1_3 -> n2_3 [style=dashed, arrowhead=none, weight=15];
+  n2_2 -> n2_3 [label="3. Read approved stores and listings", constraint=false];
+  n3_0 [label="", shape=point, width=.03, group="actor0"];
+  n3_1 [label="", shape=point, width=.03, group="actor1"];
+  n3_2 [label="", shape=point, width=.03, group="actor2"];
+  n3_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n3_0; n3_1; n3_2; n3_3;}
+  n2_0 -> n3_0 [style=dashed, arrowhead=none, weight=15];
+  n2_1 -> n3_1 [style=dashed, arrowhead=none, weight=15];
+  n2_2 -> n3_2 [style=dashed, arrowhead=none, weight=15];
+  n2_3 -> n3_3 [style=dashed, arrowhead=none, weight=15];
+  n3_2 -> n3_1 [label="4. Return ranked route and terms", constraint=false];
+  n4_0 [label="", shape=point, width=.03, group="actor0"];
+  n4_1 [label="", shape=point, width=.03, group="actor1"];
+  n4_2 [label="", shape=point, width=.03, group="actor2"];
+  n4_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n4_0; n4_1; n4_2; n4_3;}
+  n3_0 -> n4_0 [style=dashed, arrowhead=none, weight=15];
+  n3_1 -> n4_1 [style=dashed, arrowhead=none, weight=15];
+  n3_2 -> n4_2 [style=dashed, arrowhead=none, weight=15];
+  n3_3 -> n4_3 [style=dashed, arrowhead=none, weight=15];
+  n4_1 -> n4_0 [label="5. Show price and signed quote", constraint=false];
+  n5_0 [label="", shape=point, width=.03, group="actor0"];
+  n5_1 [label="", shape=point, width=.03, group="actor1"];
+  n5_2 [label="", shape=point, width=.03, group="actor2"];
+  n5_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n5_0; n5_1; n5_2; n5_3;}
+  n4_0 -> n5_0 [style=dashed, arrowhead=none, weight=15];
+  n4_1 -> n5_1 [style=dashed, arrowhead=none, weight=15];
+  n4_2 -> n5_2 [style=dashed, arrowhead=none, weight=15];
+  n4_3 -> n5_3 [style=dashed, arrowhead=none, weight=15];
+  n5_0 -> n5_1 [label="6. Submit quote and payment choice", constraint=false];
+  n6_0 [label="", shape=point, width=.03, group="actor0"];
+  n6_1 [label="", shape=point, width=.03, group="actor1"];
+  n6_2 [label="", shape=point, width=.03, group="actor2"];
+  n6_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n6_0; n6_1; n6_2; n6_3;}
+  n5_0 -> n6_0 [style=dashed, arrowhead=none, weight=15];
+  n5_1 -> n6_1 [style=dashed, arrowhead=none, weight=15];
+  n5_2 -> n6_2 [style=dashed, arrowhead=none, weight=15];
+  n5_3 -> n6_3 [style=dashed, arrowhead=none, weight=15];
+  n6_1 -> n6_2 [label="7. Validate signed terms, place order", constraint=false];
+  n7_0 [label="", shape=point, width=.03, group="actor0"];
+  n7_1 [label="", shape=point, width=.03, group="actor1"];
+  n7_2 [label="", shape=point, width=.03, group="actor2"];
+  n7_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n7_0; n7_1; n7_2; n7_3;}
+  n6_0 -> n7_0 [style=dashed, arrowhead=none, weight=15];
+  n6_1 -> n7_1 [style=dashed, arrowhead=none, weight=15];
+  n6_2 -> n7_2 [style=dashed, arrowhead=none, weight=15];
+  n6_3 -> n7_3 [style=dashed, arrowhead=none, weight=15];
+  n7_2 -> n7_3 [label="8. Lock stock, reprice and commit", constraint=false];
+  n8_0 [label="", shape=point, width=.03, group="actor0"];
+  n8_1 [label="", shape=point, width=.03, group="actor1"];
+  n8_2 [label="", shape=point, width=.03, group="actor2"];
+  n8_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n8_0; n8_1; n8_2; n8_3;}
+  n7_0 -> n8_0 [style=dashed, arrowhead=none, weight=15];
+  n7_1 -> n8_1 [style=dashed, arrowhead=none, weight=15];
+  n7_2 -> n8_2 [style=dashed, arrowhead=none, weight=15];
+  n7_3 -> n8_3 [style=dashed, arrowhead=none, weight=15];
+  n8_2 -> n8_1 [label="9. Return committed order", constraint=false];
+  n9_0 [label="", shape=point, width=.03, group="actor0"];
+  n9_1 [label="", shape=point, width=.03, group="actor1"];
+  n9_2 [label="", shape=point, width=.03, group="actor2"];
+  n9_3 [label="", shape=point, width=.03, group="actor3"];
+  {rank=same; n9_0; n9_1; n9_2; n9_3;}
+  n8_0 -> n9_0 [style=dashed, arrowhead=none, weight=15];
+  n8_1 -> n9_1 [style=dashed, arrowhead=none, weight=15];
+  n8_2 -> n9_2 [style=dashed, arrowhead=none, weight=15];
+  n8_3 -> n9_3 [style=dashed, arrowhead=none, weight=15];
+  n9_1 -> n9_0 [label="10. Redirect to order detail", constraint=false];
+}

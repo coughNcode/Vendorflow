@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", labelloc=t, label="VendorFlow / Deployment diagram / Django final design", fontsize=19, fontname="Helvetica", nodesep="0.45", ranksep="0.6"];
+node [shape=box, style="rounded,filled", fillcolor="#e1f2e9", color="#197557", fontname="Helvetica", fontsize=11, margin=".16,.12"];
+edge [color="#607c72",fontname="Helvetica",fontsize=9,arrowsize=.7];
+Browser [label="Browser\nfour portals"];
+Web [label="Render\nGunicorn"];
+App [label="Django application"];
+Static [label="CSS / static assets"];
+DB [label="PostgreSQL\nhosted"];
+Repo [label="GitHub repository"];
+Pages [label="GitHub Pages\nstatic docs"];
+Browser -> Web [label="HTTPS / HTML forms"]; Web -> App [label="WSGI"]; App -> Static [label="WhiteNoise"]; App -> DB [label="ORM / TLS"]; Repo -> Web [label="Render deploy"]; Repo -> Pages [label="CI / Pages workflow"];
+}

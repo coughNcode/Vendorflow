@@ -1,0 +1,85 @@
+{
+  "VF-001": {
+    "valid_http": 200,
+    "role": "customer",
+    "token_returned": true,
+    "invalid_http": 401,
+    "message": "Invalid email or password"
+  },
+  "VF-002": {
+    "vendor_id": 3,
+    "status": "pending",
+    "reliability": 3.0,
+    "excluded_from_approved": true
+  },
+  "VF-003": {
+    "vendor_id": 3,
+    "status": "approved",
+    "in_approved": true,
+    "in_pending": false
+  },
+  "VF-004": {
+    "product_id": 8,
+    "catalogue_price": 60.0,
+    "catalogue_stock": 5,
+    "vendor_id": 3
+  },
+  "VF-005": {
+    "product_id": 8,
+    "general_catalogue_stock": 3,
+    "store_catalogue_stock": 3
+  },
+  "VF-006": {
+    "vendor_id": 4,
+    "in_rejected": true,
+    "in_approved": false
+  },
+  "VF-007": {
+    "order_id": 52,
+    "http": 200,
+    "status": "placed",
+    "total_rupees": 100.0
+  },
+  "VF-008": {
+    "http": 400,
+    "response": "Insufficient stock for: Apple",
+    "orders_before": 52,
+    "orders_after": 52
+  },
+  "VF-009": {
+    "order_id": 52,
+    "status": "confirmed",
+    "ranked": [
+      [
+        "QuickMart",
+        0.7173
+      ],
+      [
+        "FreshStore",
+        0.607
+      ]
+    ]
+  },
+  "VF-010": {
+    "http": 400,
+    "response": "Order already routed or cancelled",
+    "order_id": 52,
+    "stored_status": "confirmed",
+    "stored_shop": "QuickMart"
+  },
+  "VF-011": {
+    "order_id": 53,
+    "http": 400,
+    "response": "No vendors available with the requested products in stock",
+    "stored_status": "placed",
+    "restored_stock": 40
+  },
+  "VF-012": {
+    "order": "Order #54",
+    "status": "CONFIRMED",
+    "winning_score": "0.7173",
+    "runner_up_score": "0.6070",
+    "cart_after": "Your cart is empty",
+    "browser": "156.0.8078.79"
+  }
+}

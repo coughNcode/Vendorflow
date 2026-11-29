@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", labelloc=t, label="VendorFlow / Communication diagram / Django final design", fontsize=19, fontname="Helvetica", nodesep="0.45", ranksep="0.6"];
+node [shape=box, style="rounded,filled", fillcolor="#e1f2e9", color="#197557", fontname="Helvetica", fontsize=11, margin=".16,.12"];
+edge [color="#607c72",fontname="Helvetica",fontsize=9,arrowsize=.7];
+Customer [label="Customer"];
+View [label="Django view"];
+Service [label="Checkout service"];
+DB [label="ORM / database"];
+Router [label="Routing module"];
+Customer -> View [label="1. submit basket"]; View -> Service [label="2. checkout"]; Service -> DB [label="3. lock eligible stores/stock"]; Service -> Router [label="4. rank full basket"]; Router -> Service [label="5. candidates"]; Service -> DB [label="6. reserve + save + debit"]; Service -> View [label="7. order"]; View -> Customer [label="8. routing result"];
+}
