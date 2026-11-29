@@ -1,6 +1,3 @@
-*This is a reconstructed journal draft based on your frontend and backend responsibilities. The dates are proposed allocations within your requested period. Adjust them to match your actual work before submitting.*
-
-# Individual Project Journal — VendorFlow
 
 **Name** — Kunal Thakur  
 **Roll number** — 1024240018  
