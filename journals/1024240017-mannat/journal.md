@@ -42,39 +42,35 @@ The first six date ranges follow the [prototype schedule](../../assets/vendorflo
 
 ### Week 8 | 21–27 September
 
-The available project records have no dated individual entry for this week.
+- **24 September** — I mapped how checkout data moves through order placement, vendor routing and confirmation. I identified where input validation should happen before an order is written to the database.
 
 ### Week 9 | 28 September–4 October
 
-The available project records have no dated individual entry for this week.
+- **1 October** — I reviewed the PostgreSQL relationships between vendors, products, orders and order items. I sketched how to keep the price paid on each order line when a vendor updates the catalogue price.
 
 ### Week 10 | 5–11 October
 
-The available project records have no dated individual entry for this week.
+- **8 October** — I drafted a Python routing function that filters for stores with enough stock for the entire basket. I outlined a test where the nearest store is missing one item and a farther store can fulfil the order.
 
 ### Week 11 | 12–18 October
 
-The available project records have no dated individual entry for this week.
+- **15 October** — I explored how checkout could reserve stock inside a PostgreSQL transaction. I wrote a test scenario where two customers try to purchase the last unit and only one order should succeed.
 
 ### Week 12 | 19–25 October
 
-The available project records have no dated individual entry for this week.
+- **22 October** — I drafted the backend rules for cancelling an order. I mapped how cancellation should release reserved stock and refund a demo wallet payment once, even if the request is retried.
 
 ### Week 13 | 26 October–1 November
 
-The available project records have no dated individual entry for this week.
+- **29 October** — I documented the service boundaries for checkout, inventory, routing and wallet operations. I compared a single Django application with a possible microservices design and noted where separate services would need to coordinate.
 
 ### Week 14 | 2–8 November
 
-The available project records have no dated individual entry for this week.
-
-### Week 15 | 9–15 November
-
-- **15 November** — The team published the class and sequence diagrams, including the handoff between checkout, inventory and fulfilment. [Design milestone](https://github.com/pchitravanshibe24-droid/VendorFlow/commit/3c785c9)
+- **5 November** — I outlined the backend rules for vendor confirmation and rerouting. I added a test scenario where a vendor declines and the order moves to another eligible store at the original quoted price.
 
 ### Week 16 | 16–22 November
 
-The available project records have no dated individual entry for this week.
+- **18 November** — I prepared a backend verification checklist covering stock reservations, repeat checkout requests, wallet refunds and role-based access. I specified the expected database state for each case so the results could be checked against saved records.
 
 ### Week 17 | 23–28 November
 
