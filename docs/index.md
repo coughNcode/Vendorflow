@@ -1,6 +1,6 @@
 # VendorFlow documentation
 
-The final Django application connects customer checkout with inventory reservation, store confirmation, prescription review, delivery and settlement. [Live application](https://vendorflow-p07g.onrender.com) · [Local setup](../Code/VendorFlow-Final/README.md) · [Team GitHub Pages](https://pchitravanshibe24-droid.github.io/VendorFlow/Prototype_Document/)
+The final Django application connects customer checkout with inventory reservation, store confirmation, prescription review, delivery and settlement. [Live application](https://venderflow-final.vercel.app/login/?next=/dashboard/) · [Local setup](../Code/VendorFlow-Final/README.md) · [Team GitHub Pages](https://pchitravanshibe24-droid.github.io/VendorFlow/Prototype_Document/)
 
 ## Diagrams
 
